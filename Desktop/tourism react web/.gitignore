@@ -1,0 +1,55 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build outputs
+dist/
+build/
+
+# Environment files
+.env
+.env.local
+.env.production
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+npm-debug.log*
+
+# Backend
+backend/venv/
+backend/__pycache__/
+backend/app/__pycache__/
+backend/**/__pycache__/
+backend/*.pyc
+backend/.pytest_cache/
+backend/*.egg-info/
+
+# Uploads (keep structure but ignore files)
+backend/uploads/images/*
+backend/uploads/videos/*
+backend/uploads/media/*
+!backend/uploads/**/.gitkeep
+
+# Docker
+docker-compose.override.yml
+
+# Coverage
+coverage/
+.coverage
+htmlcov/
+
+# Test outputs
+.pytest_cache/

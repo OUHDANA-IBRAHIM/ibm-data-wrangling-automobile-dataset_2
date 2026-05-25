@@ -1,0 +1,140 @@
+{
+  "nav": {
+    "home": "Accueil",
+    "about": "À Propos",
+    "packages": "Forfaits",
+    "gallery": "Galerie",
+    "blog": "Blog",
+    "contact": "Contact",
+    "book": "Réserver",
+    "admin": "Admin"
+  },
+  "hero": {
+    "title": "Découvrez la Magie de Marrakech",
+    "subtitle": "Depuis le Ciel",
+    "description": "Découvrez la beauté à couper le souffle de Marrakech depuis une montgolfière. Un voyage inoubliable au-dessus des déserts, montagnes et de la médina ancienne.",
+    "cta": "Réservez Votre Vol",
+    "explore": "Explorez les Forfaits",
+    "video": "Voir la Vidéo"
+  },
+  "about": {
+    "title": "À Propos de Nous",
+    "subtitle": "L'Expérience de Montgolfière Leader à Marrakech",
+    "description": "Avec plus de 15 ans d'expérience, nous offrons les expériences de montgolfière les plus luxueuses et sécurisées à Marrakech.",
+    "mission": "Notre mission est d'offrir une expérience aérienne exceptionnelle alliant luxe, sécurité et la beauté magique de Marrakech.",
+    "stats": {
+      "flights": "Vols Effectués",
+      "guests": "Clients Servis",
+      "years": "Années d'Expérience",
+      "reviews": "Avis 5 Étoiles"
+    }
+  },
+  "packages": {
+    "title": "Nos Forfaits",
+    "subtitle": "Choisissez Votre Expérience Parfaite",
+    "classic30": "Vol Classique 30min",
+    "classic60": "Vol Classique 60min",
+    "combined": "Aventure Combinée",
+    "vip": "Vol VIP en Montgolfière",
+    "royal": "Expérience Royale",
+    "romantic": "Vol Romantique",
+    "group": "Événements de Groupe",
+    "honeymoon": "Forfait Lune de Miel",
+    "proposal": "Forfait Demande en Mariage",
+    "book": "Réserver Ce Forfait",
+    "from": "À partir de",
+    "duration": "Durée",
+    "includes": "Ce qui est Inclus",
+    "related": "Forfaits Similaires"
+  },
+  "booking": {
+    "title": "Réservez Votre Expérience",
+    "subtitle": "Réservez votre aventure en montgolfière",
+    "selectPackage": "Choisir le Forfait",
+    "selectDate": "Choisir la Date",
+    "adults": "Adultes",
+    "children": "Enfants",
+    "name": "Nom Complet",
+    "email": "Adresse Email",
+    "phone": "Numéro de Téléphone",
+    "hotel": "Hôtel / Hébergement",
+    "notes": "Demandes Spéciales",
+    "submit": "Confirmer la Réservation",
+    "success": "Réservation confirmée ! Nous vous contacterons bientôt.",
+    "whatsapp": "Réserver via WhatsApp"
+  },
+  "gallery": {
+    "title": "Notre Galerie",
+    "subtitle": "Moments Capturés du Ciel",
+    "all": "Tout",
+    "photos": "Photos",
+    "videos": "Vidéos",
+    "viewAll": "Voir la Galerie Complète"
+  },
+  "blog": {
+    "title": "Notre Blog",
+    "subtitle": "Histoires, Guides & Conseils",
+    "readMore": "Lire Plus",
+    "recent": "Articles Récents",
+    "categories": "Catégories",
+    "tags": "Tags",
+    "search": "Rechercher des articles..."
+  },
+  "contact": {
+    "title": "Contactez-Nous",
+    "subtitle": "Prenez Contact",
+    "address": "Adresse",
+    "phone": "Téléphone",
+    "email": "Email",
+    "message": "Envoyer un Message",
+    "name": "Votre Nom",
+    "emailLabel": "Votre Email",
+    "subject": "Sujet",
+    "messageLabel": "Votre Message",
+    "send": "Envoyer le Message",
+    "success": "Message envoyé avec succès !",
+    "whatsapp": "Discuter sur WhatsApp"
+  },
+  "testimonials": {
+    "title": "Ce que Disent Nos Invités",
+    "subtitle": "Lisez les avis de nos invités heureux"
+  },
+  "faq": {
+    "title": "Questions Fréquentes",
+    "subtitle": "Tout ce que vous devez savoir"
+  },
+  "footer": {
+    "description": "Expériences premium de montgolfière à Marrakech, Maroc. Créant des souvenirs inoubliables depuis 2008.",
+    "quickLinks": "Liens Rapides",
+    "contact": "Coordonnées",
+    "follow": "Suivez-Nous",
+    "rights": "Tous droits réservés.",
+    "privacy": "Politique de Confidentialité",
+    "terms": "Conditions Générales"
+  },
+  "common": {
+    "loading": "Chargement...",
+    "error": "Une erreur est survenue",
+    "retry": "Réessayer",
+    "viewMore": "Voir Plus",
+    "close": "Fermer",
+    "send": "Envoyer",
+    "submit": "Soumettre",
+    "cancel": "Annuler",
+    "confirm": "Confirmer",
+    "search": "Rechercher",
+    "noResults": "Aucun résultat trouvé",
+    "backToHome": "Retour à l'Accueil"
+  },
+  "whyUs": {
+    "title": "Pourquoi Nous Choisir",
+    "safety": "La Sécurité Avant Tout",
+    "safetyDesc": "Pilotes certifiés et équipement répondant aux normes de sécurité internationales",
+    "luxury": "Expérience de Luxe",
+    "luxuryDesc": "Service premium du ramassage à l'atterrissage avec toast au champagne",
+    "expertise": "Années d'Expertise",
+    "expertiseDesc": "Plus de 15 ans d'expérience à offrir des expériences inoubliables en montgolfière",
+    "views": "Vues À Couper le Souffle",
+    "viewsDesc": "Admirez le lever du soleil sur les montagnes de l'Atlas et Marrakech"
+  }
+}

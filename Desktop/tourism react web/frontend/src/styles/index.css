@@ -1,0 +1,236 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: 'Inter', 'Montserrat', system-ui, sans-serif;
+    background-color: #0A0A0A;
+    color: #F5EDE3;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: rgba(200, 103, 51, 0.3);
+    color: #fff;
+  }
+
+  ::-webkit-scrollbar {
+    width: 5px;
+  }
+  ::-webkit-scrollbar-track { background: #0A0A0A; }
+  ::-webkit-scrollbar-thumb {
+    background: #C86733;
+    border-radius: 10px;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: #E07A3C; }
+}
+
+@layer components {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-[#E8D5C4] via-[#FAF5EF] to-[#D4B896];
+  }
+
+  .text-gradient-terracotta {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-[#C86733] via-[#E07A3C] to-[#D4AD4C];
+  }
+
+  .btn-luxury {
+    @apply relative overflow-hidden px-8 py-3.5 bg-gradient-to-r from-[#C86733] to-[#E07A3C] 
+           text-white font-medium rounded-full transition-all duration-500 
+           hover:shadow-lg hover:shadow-[#C86733]/25 hover:scale-[1.02] active:scale-[0.98]
+           disabled:opacity-50 disabled:cursor-not-allowed text-sm uppercase tracking-widest;
+  }
+
+  .btn-luxury::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full;
+    transition: transform 0.6s;
+  }
+  .btn-luxury:hover::before {
+    transform: translateX(100%);
+  }
+
+  .btn-outline {
+    @apply relative overflow-hidden px-8 py-3.5 border border-[#D4B896]/40 text-[#E8D5C4] 
+           font-medium rounded-full transition-all duration-500 
+           hover:bg-[#D4B896]/5 hover:border-[#D4B896]/60 hover:shadow-lg hover:shadow-[#D4B896]/5
+           active:scale-[0.98] text-sm uppercase tracking-widest;
+  }
+
+  .btn-cream {
+    @apply relative overflow-hidden px-8 py-3.5 bg-[#FAF5EF] text-[#0A0A0A] 
+           font-medium rounded-full transition-all duration-500 
+           hover:bg-white hover:shadow-lg hover:scale-[1.02] active:scale-[0.98]
+           text-sm uppercase tracking-widest;
+  }
+
+  .section-label {
+    @apply text-xs uppercase tracking-[0.25em] text-[#C4A27A] font-medium;
+  }
+
+  .section-title {
+    @apply text-4xl md:text-5xl lg:text-6xl font-display font-bold text-[#FAF5EF] leading-tight;
+  }
+
+  .section-subtitle {
+    @apply text-base md:text-lg text-[#B0A8A0] font-light leading-relaxed max-w-2xl;
+  }
+
+  .card-luxury {
+    @apply bg-[#111]/60 backdrop-blur-sm border border-[#222] rounded-2xl 
+           hover:border-[#D4B896]/20 transition-all duration-700 
+           hover:shadow-xl hover:shadow-[#C86733]/5;
+  }
+
+  .divider-luxury {
+    @apply w-12 h-[1px] bg-gradient-to-r from-[#C86733] to-transparent;
+  }
+
+  .glass-panel {
+    @apply bg-[#111]/70 backdrop-blur-xl border border-[#222] rounded-2xl shadow-2xl;
+  }
+
+  .input-luxury {
+    @apply w-full bg-[#0A0A0A] border border-[#222] rounded-xl px-4 py-3.5 
+           text-[#F5EDE3] placeholder:text-[#605040] 
+           focus:outline-none focus:border-[#C86733] focus:ring-1 focus:ring-[#C86733]/20
+           transition-all duration-300 text-sm;
+  }
+
+  .link-underline {
+    @apply relative inline-block text-[#E8D5C4] hover:text-[#FAF5EF] transition-colors;
+  }
+  .link-underline::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-0 h-[1px] bg-gradient-to-r from-[#C86733] to-[#D4AD4C] transition-all duration-500;
+  }
+  .link-underline:hover::after {
+    @apply w-full;
+  }
+
+  .skeleton {
+    @apply animate-pulse bg-[#1A1815] rounded-xl;
+  }
+
+  .parallax-section {
+    @apply relative overflow-hidden bg-fixed bg-center bg-cover;
+  }
+
+  .text-shadow {
+    text-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
+  }
+  .text-shadow-lg {
+    text-shadow: 0 4px 40px rgba(0, 0, 0, 0.7);
+  }
+}
+
+@layer utilities {
+  .rtl { direction: rtl; }
+  .ltr { direction: ltr; }
+
+  .perspective-1000 { perspective: 1000px; }
+  .backface-hidden { backface-visibility: hidden; }
+  .preserve-3d { transform-style: preserve-3d; }
+}
+
+.swiper-pagination-bullet {
+  background: rgba(200, 103, 51, 0.4) !important;
+  opacity: 1 !important;
+  width: 8px !important;
+  height: 8px !important;
+}
+.swiper-pagination-bullet-active {
+  background: #C86733 !important;
+  width: 28px !important;
+  border-radius: 4px !important;
+}
+.swiper-button-next,
+.swiper-button-prev {
+  color: #E8D5C4 !important;
+  background: rgba(10,10,10,0.6) !important;
+  backdrop-filter: blur(8px) !important;
+  width: 48px !important;
+  height: 48px !important;
+  border-radius: 50% !important;
+  border: 1px solid rgba(255,255,255,0.1) !important;
+}
+.swiper-button-next::after,
+.swiper-button-prev::after {
+  font-size: 16px !important;
+}
+
+.react-datepicker {
+  background-color: #111 !important;
+  border: 1px solid #222 !important;
+  border-radius: 16px !important;
+  color: #F5EDE3 !important;
+  font-family: 'Inter', sans-serif !important;
+}
+.react-datepicker__header {
+  background-color: #0A0A0A !important;
+  border-bottom: 1px solid #222 !important;
+  border-radius: 16px 16px 0 0 !important;
+  padding-top: 12px !important;
+}
+.react-datepicker__current-month,
+.react-datepicker__day-name {
+  color: #E8D5C4 !important;
+}
+.react-datepicker__day {
+  color: #B0A8A0 !important;
+  border-radius: 8px !important;
+}
+.react-datepicker__day:hover {
+  background-color: rgba(200, 103, 51, 0.15) !important;
+  color: #FAF5EF !important;
+}
+.react-datepicker__day--selected {
+  background: linear-gradient(135deg, #C86733, #E07A3C) !important;
+  color: #fff !important;
+}
+.react-datepicker__day--disabled {
+  color: #3A342C !important;
+}
+
+.ql-editor {
+  min-height: 300px;
+  color: #F5EDE3;
+  font-family: 'Inter', sans-serif;
+}
+.ql-toolbar {
+  background: #111;
+  border-color: #222 !important;
+  border-radius: 12px 12px 0 0 !important;
+}
+.ql-container {
+  background: #0A0A0A;
+  border-color: #222 !important;
+  border-radius: 0 0 12px 12px !important;
+}
+
+/* Legacy class backwards compatibility */
+.gold-text { background: linear-gradient(135deg, #C86733, #E07A3C, #D4AD4C); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.gold-gradient { background: linear-gradient(135deg, #C86733, #E07A3C, #D4AD4C); }
+.btn-primary { position: relative; overflow: hidden; padding: 14px 32px; background: linear-gradient(135deg, #C86733, #E07A3C); color: white; font-weight: 500; border-radius: 9999px; transition: all 0.5s; text-transform: uppercase; letter-spacing: 0.1em; font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+.btn-primary:hover { box-shadow: 0 10px 30px rgba(200, 103, 51, 0.25); transform: scale(1.02); }
+.btn-secondary { position: relative; overflow: hidden; padding: 14px 32px; border: 1px solid rgba(212, 184, 150, 0.4); color: #E8D5C4; font-weight: 500; border-radius: 9999px; transition: all 0.5s; text-transform: uppercase; letter-spacing: 0.1em; font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+.btn-secondary:hover { background: rgba(212, 184, 150, 0.05); border-color: rgba(212, 184, 150, 0.6); }
+.btn-dark { padding: 12px 32px; border: 1px solid rgba(255,255,255,0.1); color: #B0A8A0; border-radius: 9999px; transition: all 0.3s; text-transform: uppercase; letter-spacing: 0.05em; font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.btn-dark:hover { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.2); }
+.luxury-card { background: rgba(17,17,17,0.6); backdrop-filter: blur(4px); border: 1px solid rgba(34,34,34,1); border-radius: 16px; transition: all 0.7s; }
+.luxury-card:hover { border-color: rgba(212,184,150,0.2); box-shadow: 0 20px 60px rgba(200,103,51,0.05); }
+.section-subtitle { font-size: 16px; line-height: 1.7; color: #8A8075; font-weight: 300; max-width: 42rem; }
+.font-playfair { font-family: 'Playfair Display', Georgia, serif; }
