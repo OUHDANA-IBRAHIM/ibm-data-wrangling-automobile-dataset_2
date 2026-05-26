@@ -35,14 +35,14 @@ const Home = () => {
       transition={{ duration: 0.5 }}
     >
       <HeroSection content={content} />
-      <AboutPreview />
+      <AboutPreview content={content} />
       <PopularPackages packages={packages} content={content} />
       <WhyChooseUs />
       <Statistics />
       <TestimonialsSection testimonials={testimonials} content={content} />
       <GalleryPreview gallery={gallery} content={content} />
       <FAQSection faqs={faqs} content={content} />
-      <BookingCTA />
+      <BookingCTA content={content} />
       <InstagramGallery />
     </motion.main>
   )

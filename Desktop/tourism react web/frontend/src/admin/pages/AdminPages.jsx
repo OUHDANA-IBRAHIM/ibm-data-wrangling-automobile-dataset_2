@@ -6,7 +6,7 @@ import {
   FiPlus, FiEdit2, FiTrash2, FiSearch, FiEye, FiEyeOff,
   FiX, FiSave, FiLink, FiImage, FiGlobe, FiLayout,
   FiType, FiEdit3, FiInfo, FiMail, FiStar, FiGrid,
-  FiUsers, FiUpload, FiGrid as FiGallery, FiCalendar,
+  FiUsers, FiUpload, FiCalendar,
 } from 'react-icons/fi'
 import toast from 'react-hot-toast'
 import api, { settingsAPI, mediaAPI } from '../../services/api'
@@ -23,6 +23,9 @@ const BUILTIN_PAGES = [
         { key: 'page_home_hero_cta', label: 'Hero Button Text', type: 'text' },
         { key: 'page_home_hero_bg', label: 'Hero Background Image', type: 'image' },
       ]},
+      about: { label: 'About Preview Section', icon: FiInfo, fields: [
+        { key: 'page_home_about_image', label: 'About Section Image', type: 'image' },
+      ]},
       packages: { label: 'Packages Section', icon: FiStar, fields: [
         { key: 'page_home_packages_title', label: 'Section Title', type: 'text' },
         { key: 'page_home_packages_subtitle', label: 'Section Subtitle', type: 'text' },
@@ -30,6 +33,7 @@ const BUILTIN_PAGES = [
       testimonials: { label: 'Testimonials Section', icon: FiStar, fields: [
         { key: 'page_home_testimonials_title', label: 'Section Title', type: 'text' },
         { key: 'page_home_testimonials_subtitle', label: 'Section Subtitle', type: 'text' },
+        { key: 'page_home_testimonials_bg', label: 'Section Background Image', type: 'image' },
       ]},
       gallery: { label: 'Gallery Section', icon: FiImage, fields: [
         { key: 'page_home_gallery_title', label: 'Section Title', type: 'text' },
@@ -38,6 +42,9 @@ const BUILTIN_PAGES = [
       faq: { label: 'FAQ Section', icon: FiEdit3, fields: [
         { key: 'page_home_faq_title', label: 'Section Title', type: 'text' },
         { key: 'page_home_faq_subtitle', label: 'Section Subtitle', type: 'text' },
+      ]},
+      cta: { label: 'Call To Action Section', icon: FiStar, fields: [
+        { key: 'page_home_cta_bg', label: 'CTA Background Image', type: 'image' },
       ]},
     },
   },
@@ -142,7 +149,10 @@ const DEFAULT_VALUES = {
   page_home_hero_title: 'Soar Above the Magic of Marrakech',
   page_home_hero_subtitle: 'Experience the ultimate luxury hot air balloon adventure over the Red City',
   page_home_hero_cta: 'Book Your Flight',
-  page_home_hero_bg: '',
+  page_home_hero_bg: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&q=80',
+  page_home_about_image: 'https://images.unsplash.com/photo-1540541338287-41700207dee6?w=800&q=80',
+  page_home_cta_bg: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&q=80',
+  page_home_testimonials_bg: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&q=80',
   page_home_packages_title: 'Our Premium Packages',
   page_home_packages_subtitle: 'Choose your perfect experience from our curated selection',
   page_home_testimonials_title: 'What Our Guests Say',
@@ -153,10 +163,10 @@ const DEFAULT_VALUES = {
   page_home_faq_subtitle: 'Everything you need to know before your flight',
   page_about_hero_title: 'About Us',
   page_about_hero_subtitle: "Discover the story behind Marrakech's premier balloon experience",
-  page_about_hero_bg: '',
-  page_about_story_image: '',
-  page_about_stats_bg: '',
-  page_about_cta_bg: '',
+  page_about_hero_bg: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&q=80',
+  page_about_story_image: 'https://images.unsplash.com/photo-1540541338287-41700207dee6?w=800&q=80',
+  page_about_stats_bg: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&q=80',
+  page_about_cta_bg: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&q=80',
   page_about_story_title: 'Our Story',
   page_about_story_text: 'What began as a passion for aviation and Morocco\'s breathtaking landscapes has grown into Marrakech\'s most prestigious balloon experience. Every flight is a carefully orchestrated journey blending luxury, safety, and the timeless wonder of floating above the Red City as the sun rises over the Atlas Mountains.',
   page_about_mission_text: 'To provide every guest with an unforgettable aerial experience that combines luxury, safety, and the natural wonder of Marrakech\'s landscapes from a perspective few have ever seen.',
@@ -168,19 +178,19 @@ const DEFAULT_VALUES = {
   page_about_cta_text: 'Book your luxury hot air balloon experience today and create memories that will last a lifetime.',
   page_contact_hero_title: 'Get In Touch',
   page_contact_hero_subtitle: 'We\'d love to hear from you. Whether you have a question about our packages, need help planning your visit, or just want to say hello.',
-  page_contact_hero_bg: '',
+  page_contact_hero_bg: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&q=80',
   page_packages_hero_title: 'Our Premium Packages',
   page_packages_hero_subtitle: 'Choose your perfect adventure above the Red City',
-  page_packages_hero_bg: '',
+  page_packages_hero_bg: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&q=80',
   page_blog_hero_title: 'Our Blog',
   page_blog_hero_subtitle: 'Stories, guides, and insights from above Marrakech',
-  page_blog_hero_bg: '',
+  page_blog_hero_bg: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=1920&q=80',
   page_gallery_hero_title: 'Gallery',
   page_gallery_hero_subtitle: 'Captured moments from above the Red City',
-  page_gallery_hero_bg: '',
+  page_gallery_hero_bg: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&q=80',
   page_booking_hero_title: 'Book Your Experience',
   page_booking_hero_subtitle: 'Reserve your luxury hot air balloon adventure',
-  page_booking_hero_bg: '',
+  page_booking_hero_bg: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&q=80',
   page_contact_form_title: 'Send Us a Message',
   page_contact_info_title: 'Contact Information',
   page_footer_about_text: 'Marrakech Montgolfière offers luxury hot air balloon experiences over the enchanting city of Marrakech, providing unforgettable memories with world-class service.',
@@ -662,7 +672,7 @@ function CustomEditor({ form, setForm }) {
           onChange={(val) => setForm({ ...form, cover_image: val })} />
         <button onClick={() => openMedia('cover')}
           className="mt-2 flex items-center gap-1.5 text-xs text-primary-400 hover:text-primary-300 transition-colors">
-          <FiGallery size={12} /> Browse uploaded images
+          <FiGrid size={12} /> Browse uploaded images
         </button>
       </div>
       <div className="col-span-2 flex items-center gap-3">

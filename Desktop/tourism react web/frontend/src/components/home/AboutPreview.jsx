@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { FiArrowRight } from 'react-icons/fi'
 
-const AboutPreview = () => {
+const AboutPreview = ({ content = {} }) => {
   const { t } = useTranslation()
 
   return (
@@ -21,8 +21,13 @@ const AboutPreview = () => {
             className="relative"
           >
             <div className="relative rounded-2xl overflow-hidden group">
-              <div className="aspect-[4/5] bg-[#1A1815] overflow-hidden">
-                <div className="w-full h-full bg-gradient-to-br from-[#C9A84C]/5 via-transparent to-[#E07A3C]/5" />
+              <div className="aspect-[4/5]">
+                <img
+                  src={content.about_image || 'https://images.unsplash.com/photo-1540541338287-41700207dee6?w=800&q=80'}
+                  alt="Marrakech balloon experience"
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  loading="lazy"
+                />
               </div>
               <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A]/60 via-transparent to-transparent" />
               <div className="absolute inset-0 border border-white/[0.05] rounded-2xl group-hover:border-[#D4B896]/20 transition-all duration-500" />

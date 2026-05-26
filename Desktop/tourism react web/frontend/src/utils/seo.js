@@ -2,7 +2,7 @@ export const defaultSEO = {
   title: 'Marrakech Montgolfière | Premium Hot Air Balloon Experiences',
   description: 'Experience the magic of Marrakech from the sky. Premium hot air balloon flights over the Red City, Atlas Mountains, and desert landscapes.',
   keywords: 'hot air balloon Marrakech, balloon ride Morocco, Marrakech montgolfière, luxury Marrakech activities, balloon flight Marrakech',
-  ogImage: '/images/og-default.jpg',
+  ogImage: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=80',
   ogType: 'website',
   twitterCard: 'summary_large_image',
 }

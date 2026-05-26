@@ -3,13 +3,14 @@ import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { FiArrowRight } from 'react-icons/fi'
 
-const BookingCTA = () => {
+const BookingCTA = ({ content = {} }) => {
   const { t } = useTranslation()
 
   return (
     <section className="relative py-24 md:py-40 overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-b from-[#0A0A0A] via-[#0D0C0A]/80 to-[#0A0A0A]" />
-      <div className="absolute inset-0 bg-gradient-warm" />
+      <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${content.cta_bg || 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&q=80'})` }} />
+      <div className="absolute inset-0 bg-[#0A0A0A]/85" />
+      <div className="absolute inset-0 bg-gradient-warm opacity-40" />
       <div className="absolute inset-0">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#C9A84C]/[0.03] rounded-full blur-[120px]" />
       </div>

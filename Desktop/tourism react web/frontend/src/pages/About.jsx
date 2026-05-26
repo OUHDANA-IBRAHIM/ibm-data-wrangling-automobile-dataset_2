@@ -193,7 +193,7 @@ function About() {
       <section className="relative min-h-[60vh] md:min-h-[70vh] flex items-center justify-center overflow-hidden">
         <div
           className="absolute inset-0 bg-cover bg-center bg-fixed"
-          style={{ backgroundImage: `url(${content.hero_bg || '/images/about-hero.jpg'})` }}
+          style={{ backgroundImage: `url(${content.hero_bg || 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&q=80'})` }}
         />
         <div className="absolute inset-0 bg-gradient-dark" />
         <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-dark-950" />
@@ -236,7 +236,7 @@ function About() {
             <motion.div variants={fadeInLeft} className="relative">
               <div className="aspect-[4/5] rounded-2xl overflow-hidden">
                 <img
-                  src={content.story_image || '/images/about-story.jpg'}
+                  src={content.story_image || 'https://images.unsplash.com/photo-1540541338287-41700207dee6?w=800&q=80'}
                   alt="Marrakech balloon story"
                   className="w-full h-full object-cover"
                   loading="lazy"
@@ -302,7 +302,7 @@ function About() {
 
       {/* Stats */}
       <section className="py-20 px-4 relative overflow-hidden">
-        <div className="absolute inset-0 bg-cover bg-fixed bg-center" style={{ backgroundImage: `url(${content.stats_bg || '/images/stats-bg.jpg'})` }} />
+        <div className="absolute inset-0 bg-cover bg-fixed bg-center" style={{ backgroundImage: `url(${content.stats_bg || 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&q=80'})` }} />
         <div className="absolute inset-0 bg-dark-950/80 backdrop-blur-sm" />
         <motion.div
           ref={statsRef.ref}
@@ -439,7 +439,7 @@ function About() {
 
       {/* CTA */}
       <section className="relative py-20 md:py-28 px-4 overflow-hidden">
-        <div className="absolute inset-0 bg-cover bg-center bg-fixed" style={{ backgroundImage: `url(${content.cta_bg || '/images/cta-bg.jpg'})` }} />
+        <div className="absolute inset-0 bg-cover bg-center bg-fixed" style={{ backgroundImage: `url(${content.cta_bg || 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&q=80'})` }} />
         <div className="absolute inset-0 bg-gradient-to-r from-dark-950/90 via-dark-950/70 to-dark-950/90" />
         <motion.div
           variants={fadeInUp}

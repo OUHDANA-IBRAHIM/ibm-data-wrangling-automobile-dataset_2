@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { motion } from 'framer-motion'
-import { FiMapPin, FiPhone, FiMail, FiClock, FiInstagram, FiFacebook, FiYoutube } from 'react-icons/fi'
-import { FaTripadvisor } from 'react-icons/fa'
+import { FiMapPin, FiPhone, FiMail, FiClock } from 'react-icons/fi'
+import { FaTripadvisor, FaInstagram, FaFacebook, FaYoutube } from 'react-icons/fa'
 
 function Footer() {
   const { t } = useTranslation()
@@ -25,9 +25,9 @@ function Footer() {
   ]
 
   const socialLinks = [
-    { icon: FiInstagram, href: '#', label: 'Instagram' },
-    { icon: FiFacebook, href: '#', label: 'Facebook' },
-    { icon: FiYoutube, href: '#', label: 'YouTube' },
+    { icon: FaInstagram, href: '#', label: 'Instagram' },
+    { icon: FaFacebook, href: '#', label: 'Facebook' },
+    { icon: FaYoutube, href: '#', label: 'YouTube' },
     { icon: FaTripadvisor, href: '#', label: 'TripAdvisor' },
   ]
 

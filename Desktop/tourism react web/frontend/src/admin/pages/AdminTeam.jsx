@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { FiPlus, FiEdit2, FiTrash2, FiX, FiSave, FiUser, FiLink, FiLinkedin, FiTwitter } from 'react-icons/fi'
+import { FiPlus, FiEdit2, FiTrash2, FiX, FiSave, FiUser, FiLink } from 'react-icons/fi'
+import { FaLinkedin, FaTwitter } from 'react-icons/fa'
 import toast from 'react-hot-toast'
 import { teamAPI } from '../../services/api'
 import ImageUploader from '../../components/admin/ImageUploader'
@@ -103,8 +104,8 @@ export default function AdminTeam() {
                 {m.bio && <p className="text-gray-400 text-xs mt-1 line-clamp-2">{m.bio}</p>}
                 {m.social_links && Object.keys(m.social_links).length > 0 && (
                   <div className="flex items-center gap-2 mt-2">
-                    {m.social_links.linkedin && <a href={m.social_links.linkedin} target="_blank" rel="noopener noreferrer" className="text-gray-500 hover:text-primary-500"><FiLinkedin size={16} /></a>}
-                    {m.social_links.twitter && <a href={m.social_links.twitter} target="_blank" rel="noopener noreferrer" className="text-gray-500 hover:text-primary-500"><FiTwitter size={16} /></a>}
+                    {m.social_links.linkedin && <a href={m.social_links.linkedin} target="_blank" rel="noopener noreferrer" className="text-gray-500 hover:text-primary-500"><FaLinkedin size={16} /></a>}
+                    {m.social_links.twitter && <a href={m.social_links.twitter} target="_blank" rel="noopener noreferrer" className="text-gray-500 hover:text-primary-500"><FaTwitter size={16} /></a>}
                   </div>
                 )}
               </div>

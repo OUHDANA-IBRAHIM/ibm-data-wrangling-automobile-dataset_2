@@ -29,7 +29,7 @@ function BlogCard({ post }) {
       <Link to={`/blog/${post.slug}`} className="block">
         <div className="relative aspect-[16/10] overflow-hidden">
           <img
-            src={post.cover_image || '/images/blog-placeholder.jpg'}
+            src={post.cover_image || 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=800&q=80'}
             alt={post.title}
             className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
             loading="lazy"
@@ -152,7 +152,7 @@ function Blog() {
       <section className="relative min-h-[50vh] flex items-center justify-center overflow-hidden">
         <div
           className="absolute inset-0 bg-cover bg-center bg-fixed"
-          style={{ backgroundImage: `url(${content.hero_bg || '/images/blog-hero.jpg'})` }}
+          style={{ backgroundImage: `url(${content.hero_bg || 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=1920&q=80'})` }}
         />
         <div className="absolute inset-0 bg-gradient-dark" />
         <motion.div
@@ -314,7 +314,7 @@ function Blog() {
                     >
                       <div className="w-16 h-16 rounded-xl overflow-hidden flex-shrink-0">
                         <img
-            src={post.cover_image || '/images/blog-placeholder.jpg'}
+            src={post.cover_image || 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=800&q=80'}
                           alt={post.title}
                           className="w-full h-full object-cover"
                           loading="lazy"

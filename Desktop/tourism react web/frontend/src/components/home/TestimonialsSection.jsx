@@ -36,6 +36,7 @@ const TestimonialsSection = ({ testimonials: apiTestimonials, content = {} }) =>
 
   return (
     <section className="relative py-24 md:py-32 overflow-hidden">
+      <div className="absolute inset-0 bg-cover bg-center opacity-15" style={{ backgroundImage: `url(${content.testimonials_bg || 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&q=80'})` }} />
       <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-[#C9A84C]/[0.02] to-transparent" />
 
       <div className="relative max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">

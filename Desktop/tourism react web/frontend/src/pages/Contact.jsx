@@ -94,7 +94,7 @@ function Contact() {
       <section className="relative min-h-[50vh] flex items-center justify-center overflow-hidden">
         <div
           className="absolute inset-0 bg-cover bg-center bg-fixed"
-          style={{ backgroundImage: `url(${content.hero_bg || '/images/contact-hero.jpg'})` }}
+          style={{ backgroundImage: `url(${content.hero_bg || 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&q=80'})` }}
         />
         <div className="absolute inset-0 bg-gradient-dark" />
         <motion.div

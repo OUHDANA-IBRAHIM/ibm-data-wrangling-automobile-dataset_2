@@ -1,13 +1,13 @@
 import { motion } from 'framer-motion'
-import { FiInstagram } from 'react-icons/fi'
+import { FaInstagram } from 'react-icons/fa'
 
 const instagramPosts = [
-  { id: 1, alt: 'Sunrise hot air balloon flight over Marrakech', gradient: 'from-[#C9A84C]/30 to-[#E07A3C]/30', likes: '2.5k' },
-  { id: 2, alt: 'Balloon over Atlas Mountains', gradient: 'from-[#E07A3C]/30 to-[#D4AD4C]/30', likes: '3.1k' },
-  { id: 3, alt: 'Champagne toast after balloon ride', gradient: 'from-[#C9A84C]/30 to-[#C86733]/30', likes: '1.8k' },
-  { id: 4, alt: 'Balloon basket preparation', gradient: 'from-[#B8542A]/30 to-[#C9A84C]/30', likes: '2.2k' },
-  { id: 5, alt: 'Aerial view of Marrakech medina', gradient: 'from-[#D4AD4C]/30 to-[#C9A84C]/30', likes: '4.5k' },
-  { id: 6, alt: 'Balloon team portrait', gradient: 'from-[#C86733]/30 to-[#C9A84C]/30', likes: '1.9k' },
+  { id: 1, alt: 'Sunrise hot air balloon flight over Marrakech', image: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80', likes: '2.5k' },
+  { id: 2, alt: 'Balloon over Atlas Mountains', image: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=600&q=80', likes: '3.1k' },
+  { id: 3, alt: 'Champagne toast after balloon ride', image: 'https://images.unsplash.com/photo-1540541338287-41700207dee6?w=600&q=80', likes: '1.8k' },
+  { id: 4, alt: 'Balloon basket preparation', image: 'https://images.unsplash.com/photo-1572134495508-f2687202b603?w=600&q=80', likes: '2.2k' },
+  { id: 5, alt: 'Aerial view of Marrakech medina', image: 'https://images.unsplash.com/photo-1590073242678-70ee3fc28f8e?w=600&q=80', likes: '4.5k' },
+  { id: 6, alt: 'Balloon team portrait', image: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600&q=80', likes: '1.9k' },
 ]
 
 const InstagramGallery = () => {
@@ -23,7 +23,7 @@ const InstagramGallery = () => {
           className="text-center mb-16"
         >
           <div className="flex items-center justify-center gap-3 mb-4">
-            <FiInstagram className="w-5 h-5 text-[#C4A27A]" />
+            <FaInstagram className="w-5 h-5 text-[#C4A27A]" />
             <span className="text-xs uppercase tracking-[0.25em] text-[#C4A27A] font-medium">@marrakechballoon</span>
           </div>
           <h2 className="section-title mt-2">Follow Us on Instagram</h2>
@@ -42,11 +42,17 @@ const InstagramGallery = () => {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true, margin: '-30px' }}
               transition={{ delay: index * 0.08, duration: 0.4 }}
-              className="group relative aspect-square overflow-hidden rounded-xl bg-gradient-to-br from-[#1A1815] to-[#2A2620]"
+              className="group relative aspect-square overflow-hidden rounded-xl"
             >
-              <div className={`absolute inset-0 bg-gradient-to-br ${post.gradient} opacity-60 group-hover:opacity-80 transition-opacity duration-500`} />
+              <img
+                src={post.image}
+                alt={post.alt}
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                loading="lazy"
+              />
+              <div className="absolute inset-0 bg-black/30 group-hover:bg-black/60 transition-colors duration-500" />
               <div className="absolute inset-0 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-500 gap-2">
-                <FiInstagram className="w-8 h-8 text-white drop-shadow-lg" />
+                <FaInstagram className="w-8 h-8 text-white drop-shadow-lg" />
                 <span className="text-white text-sm font-medium drop-shadow-lg">{post.likes} likes</span>
               </div>
               <div className="absolute inset-0 border border-white/[0.05] rounded-xl group-hover:border-[#D4B896]/20 transition-all duration-500" />
@@ -65,7 +71,7 @@ const InstagramGallery = () => {
           className="text-center mt-10"
         >
           <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-3 px-8 py-3 border border-[#D4B896]/40 text-[#C4A27A] rounded-full hover:bg-[#D4B896]/5 hover:border-[#D4B896]/60 transition-all duration-300">
-            <FiInstagram className="w-4 h-4" />
+            <FaInstagram className="w-4 h-4" />
             <span className="text-sm font-medium">Follow @marrakechballoon</span>
           </a>
         </motion.div>

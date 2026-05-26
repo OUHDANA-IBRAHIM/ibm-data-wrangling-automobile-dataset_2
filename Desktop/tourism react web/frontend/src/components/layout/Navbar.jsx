@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { HiMenu, HiX } from 'react-icons/hi'
 import { FiChevronDown, FiGlobe } from 'react-icons/fi'
 import api from '../../services/api'
+import { useSettings } from '../../context/SettingsContext'
 
 const languages = [
   { code: 'en', label: 'English', dir: 'ltr' },
@@ -14,6 +15,7 @@ const languages = [
 
 function Navbar() {
   const { t, i18n } = useTranslation()
+  const { settings } = useSettings()
   const [isOpen, setIsOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [langOpen, setLangOpen] = useState(false)
@@ -85,13 +87,19 @@ function Navbar() {
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         <div className="flex items-center justify-between">
           <Link to="/" className="flex items-center gap-3 rtl:space-x-reverse group">
-            <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#C86733] to-[#E07A3C] flex items-center justify-center shadow-lg shadow-[#C86733]/20 group-hover:shadow-[#C86733]/40 transition-all duration-500">
-              <span className="text-white font-bold text-sm tracking-tight">MM</span>
-            </div>
-            <div className="hidden sm:block">
-              <span className="text-base font-display font-bold text-[#FAF5EF] tracking-tight">Marrakech</span>
-              <span className="text-base font-display font-light text-[#B0A8A0] ml-1.5">Montgolfière</span>
-            </div>
+            {settings.site_logo ? (
+              <img src={settings.site_logo} alt={settings.site_name || 'Logo'} className="h-9 w-auto max-w-[120px] object-contain" />
+            ) : (
+              <>
+                <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#C86733] to-[#E07A3C] flex items-center justify-center shadow-lg shadow-[#C86733]/20 group-hover:shadow-[#C86733]/40 transition-all duration-500">
+                  <span className="text-white font-bold text-sm tracking-tight">MM</span>
+                </div>
+                <div className="hidden sm:block">
+                  <span className="text-base font-display font-bold text-[#FAF5EF] tracking-tight">Marrakech</span>
+                  <span className="text-base font-display font-light text-[#B0A8A0] ml-1.5">Montgolfière</span>
+                </div>
+              </>
+            )}
           </Link>
 
           <div className="hidden lg:flex items-center gap-8 rtl:space-x-reverse">

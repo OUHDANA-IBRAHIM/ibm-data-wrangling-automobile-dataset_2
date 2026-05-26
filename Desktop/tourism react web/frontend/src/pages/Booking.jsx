@@ -166,7 +166,7 @@ function Booking() {
                   )}
                   <div className="flex items-start gap-4">
                     <div className="w-16 h-16 rounded-xl overflow-hidden flex-shrink-0">
-                      <img src={pkg.images?.[0]?.image_url || pkg.image || '/images/placeholder.jpg'} alt={pkg.title} className="w-full h-full object-cover" />
+                      <img src={pkg.images?.[0]?.image_url || pkg.image || 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80'} alt={pkg.title} className="w-full h-full object-cover" />
                     </div>
                     <div className="flex-1 min-w-0">
                       <h4 className="text-white font-semibold text-sm">{pkg.title}</h4>
@@ -415,7 +415,7 @@ function Booking() {
                 <div className="flex items-center gap-4">
                   <div className="w-16 h-16 rounded-xl overflow-hidden flex-shrink-0">
                     <img
-                      src={selectedPackage?.images?.[0]?.image_url || selectedPackage?.image || '/images/placeholder.jpg'}
+                      src={selectedPackage?.images?.[0]?.image_url || selectedPackage?.image || 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80'}
                       alt={selectedPackage?.title}
                       className="w-full h-full object-cover"
                     />
@@ -514,7 +514,7 @@ function Booking() {
       <section className="relative min-h-[40vh] flex items-center justify-center overflow-hidden">
         <div
           className="absolute inset-0 bg-cover bg-center bg-fixed"
-          style={{ backgroundImage: `url(${content.hero_bg || '/images/booking-hero.jpg'})` }}
+          style={{ backgroundImage: `url(${content.hero_bg || 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&q=80'})` }}
         />
         <div className="absolute inset-0 bg-gradient-dark" />
         <motion.div

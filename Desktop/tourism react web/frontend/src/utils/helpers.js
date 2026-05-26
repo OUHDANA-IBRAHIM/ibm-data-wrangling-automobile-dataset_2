@@ -38,7 +38,7 @@ export const validatePhone = (phone) => {
 }
 
 export const getImageUrl = (path) => {
-  if (!path) return '/images/placeholder.jpg'
+  if (!path) return 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80'
   if (path.startsWith('http')) return path
   if (path.startsWith('/')) return path
   if (path.startsWith('uploads/')) return `/${path}`

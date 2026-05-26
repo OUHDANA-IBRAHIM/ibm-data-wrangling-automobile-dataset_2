@@ -62,7 +62,7 @@ export default function AdminLogin() {
             <FiShield className="w-7 h-7 text-white" />
           </motion.div>
           <h1 className="text-3xl font-bold text-white tracking-tight">Admin Access</h1>
-          <p className="text-[#B0A090] mt-2 text-sm">Marrakech Balloon Tourism Dashboard</p>
+          <p className="text-[#B0A8A0] mt-2 text-sm">Marrakech Balloon Tourism Dashboard</p>
         </div>
 
         <motion.form
@@ -83,7 +83,7 @@ export default function AdminLogin() {
           )}
 
           <div>
-            <label className="block text-xs uppercase tracking-widest text-[#B0A090] mb-2">Email</label>
+            <label className="block text-xs uppercase tracking-widest text-[#B0A8A0] mb-2">Email</label>
             <div className="relative">
               <FiMail className="absolute left-4 top-1/2 -translate-y-1/2 text-[#605040]" />
               <input
@@ -98,7 +98,7 @@ export default function AdminLogin() {
           </div>
 
           <div>
-            <label className="block text-xs uppercase tracking-widest text-[#B0A090] mb-2">Password</label>
+            <label className="block text-xs uppercase tracking-widest text-[#B0A8A0] mb-2">Password</label>
             <div className="relative">
               <FiLock className="absolute left-4 top-1/2 -translate-y-1/2 text-[#605040]" />
               <input
@@ -112,7 +112,7 @@ export default function AdminLogin() {
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-[#605040] hover:text-[#B0A090] transition-colors"
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-[#605040] hover:text-[#B0A8A0] transition-colors"
               >
                 {showPassword ? <FiEyeOff size={16} /> : <FiEye size={16} />}
               </button>
