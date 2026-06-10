@@ -30,7 +30,7 @@ function Navbar() {
       const pages = Array.isArray(data) ? data : []
       setCustomPages(pages.filter(p => p.is_published || p.published))
     }).catch(() => {})
-    api.get('/packages').then(({ data }) => {
+    api.get('/packages', { params: { page_size: 50 } }).then(({ data }) => {
       const items = data.items || data || []
       setNavbarPackages(Array.isArray(items) ? items : [])
     }).catch(() => {})

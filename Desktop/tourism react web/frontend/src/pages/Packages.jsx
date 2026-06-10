@@ -89,7 +89,7 @@ function Packages() {
   const content = usePageContent('packages')
 
   useEffect(() => {
-    packagesAPI.getAll().then(({ data }) => {
+    packagesAPI.getAll({ page_size: 50 }).then(({ data }) => {
       setPackages(data.items?.length ? data.items : Array.isArray(data) ? data : [])
     }).catch(() => setPackages([])).finally(() => setLoading(false))
   }, [])

@@ -32,6 +32,7 @@ def list_packages(
     search: Optional[str] = None,
     is_featured: Optional[bool] = None,
     is_active: Optional[bool] = None,
+    show_all: bool = Query(False),
     min_price: Optional[float] = None,
     max_price: Optional[float] = None,
     sort: Optional[str] = "created_at",
@@ -46,8 +47,8 @@ def list_packages(
         query = query.filter(Package.title.ilike(f"%{search}%"))
     if is_featured is not None:
         query = query.filter(Package.is_featured == is_featured)
-    if is_active is not None:
-        query = query.filter(Package.is_active == is_active)
+    if not show_all:
+        query = query.filter(Package.is_active == True)
     if min_price is not None:
         query = query.filter(Package.price >= min_price)
     if max_price is not None:

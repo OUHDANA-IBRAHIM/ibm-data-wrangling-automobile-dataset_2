@@ -17,26 +17,26 @@ import { usePageContent } from '../hooks/usePageContent'
 import { formatPrice, validateEmail, validatePhone, whatsappLink } from '../utils/helpers'
 
 const STEPS = [
-  { id: 1, labelKey: 'booking.steps.package', icon: FaStar },
-  { id: 2, labelKey: 'booking.steps.date', icon: FaCalendarAlt },
-  { id: 3, labelKey: 'booking.steps.guests', icon: FaUsers },
-  { id: 4, labelKey: 'booking.steps.details', icon: FaUser },
-  { id: 5, labelKey: 'booking.steps.requests', icon: FaPen },
-  { id: 6, labelKey: 'booking.steps.confirm', icon: FaClipboardCheck },
+  { id: 1, label: 'Forfait', icon: FaStar },
+  { id: 2, label: 'Date', icon: FaCalendarAlt },
+  { id: 3, label: 'Invités', icon: FaUsers },
+  { id: 4, label: 'Détails', icon: FaUser },
+  { id: 5, label: 'Demandes', icon: FaPen },
+  { id: 6, label: 'Confirmer', icon: FaClipboardCheck },
 ]
 
 const timeSlots = {
   morning: [
-    { time: '05:00', label: 'Sunrise (5:00 AM)', icon: '☀️' },
-    { time: '05:30', label: 'Early Morning (5:30 AM)', icon: '🌅' },
-    { time: '06:00', label: 'Morning Light (6:00 AM)', icon: '☀️' },
-    { time: '06:30', label: 'Late Morning (6:30 AM)', icon: '☀️' },
-    { time: '07:00', label: 'Breakfast Flight (7:00 AM)', icon: '🥐' },
+    { time: '05:00', label: 'Lever du soleil (05:00)', icon: '☀️' },
+    { time: '05:30', label: 'Tôt le matin (05:30)', icon: '🌅' },
+    { time: '06:00', label: 'Lumière du matin (06:00)', icon: '☀️' },
+    { time: '06:30', label: 'Fin de matinée (06:30)', icon: '☀️' },
+    { time: '07:00', label: 'Vol petit-déjeuner (07:00)', icon: '🥐' },
   ],
   evening: [
-    { time: '15:00', label: 'Afternoon (3:00 PM)', icon: '🌤️' },
-    { time: '16:00', label: 'Golden Hour (4:00 PM)', icon: '🌅' },
-    { time: '17:00', label: 'Sunset Flight (5:00 PM)', icon: '🌇' },
+    { time: '15:00', label: 'Après-midi (15:00)', icon: '🌤️' },
+    { time: '16:00', label: 'Heure dorée (16:00)', icon: '🌅' },
+    { time: '17:00', label: 'Vol coucher de soleil (17:00)', icon: '🌇' },
   ],
 }
 
@@ -596,7 +596,7 @@ function Booking() {
                   <span className={`text-[10px] uppercase tracking-wider mt-1 hidden md:block ${
                     currentStep >= step.id ? 'text-orange-500 font-semibold' : 'text-gray-400'
                   }`}>
-                    {t(step.labelKey)}
+                    {step.label}
                   </span>
                 </div>
                 {index < STEPS.length - 1 && (

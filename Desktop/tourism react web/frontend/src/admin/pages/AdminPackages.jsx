@@ -38,7 +38,7 @@ export default function AdminPackages() {
 
   const loadPackages = async () => {
     try {
-      const { data } = await packagesAPI.getAll()
+      const { data } = await packagesAPI.getAll({ show_all: true, page_size: 100 })
       setPackages(data.items || data || [])
     } catch (err) {
       setPackages([
