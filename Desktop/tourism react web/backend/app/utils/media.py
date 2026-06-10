@@ -66,11 +66,14 @@ async def save_upload_file(file: UploadFile, subdir: str = "") -> dict:
         except Exception:
             pass
 
+    rel_path = f"uploads/{unique_name}"
+    rel_thumb = f"uploads/thumb_{unique_name}" if thumbnail_path else None
+
     return {
         "filename": unique_name,
         "original_filename": file.filename or "file",
-        "file_path": str(file_path).replace("\\", "/"),
-        "thumbnail_path": thumbnail_path,
+        "file_path": rel_path,
+        "thumbnail_path": rel_thumb,
         "file_size": len(content),
         "mime_type": file.content_type or "application/octet-stream",
     }
@@ -79,6 +82,8 @@ async def save_upload_file(file: UploadFile, subdir: str = "") -> dict:
 def delete_upload_file(file_path: str) -> bool:
     try:
         path = Path(file_path)
+        if not path.is_absolute():
+            path = Path(settings.UPLOAD_DIR) / path
         if path.exists():
             path.unlink()
 

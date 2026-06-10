@@ -117,12 +117,12 @@ function Footer() {
             transition={{ delay: 0.25 }}
           >
             <h3 className="text-[#FAF5EF] text-xs uppercase tracking-[0.2em] font-medium mb-6">
-              Legal
+              {t('footer.legal')}
             </h3>
             <ul className="space-y-3">
-              <li><Link to="/privacy-policy" className="text-[#8A8075] text-sm hover:text-[#E8D5C4] transition-colors">Privacy Policy</Link></li>
-              <li><Link to="/terms" className="text-[#8A8075] text-sm hover:text-[#E8D5C4] transition-colors">Terms of Service</Link></li>
-              <li><Link to="/safety" className="text-[#8A8075] text-sm hover:text-[#E8D5C4] transition-colors">Safety Info</Link></li>
+              <li><Link to="/privacy-policy" className="text-[#8A8075] text-sm hover:text-[#E8D5C4] transition-colors">{t('footer.privacy')}</Link></li>
+              <li><Link to="/terms" className="text-[#8A8075] text-sm hover:text-[#E8D5C4] transition-colors">{t('footer.terms')}</Link></li>
+              <li><Link to="/safety" className="text-[#8A8075] text-sm hover:text-[#E8D5C4] transition-colors">{t('footer.safety')}</Link></li>
             </ul>
           </motion.div>
 
@@ -171,7 +171,7 @@ function Footer() {
                 {t('footer.terms')}
               </Link>
               <Link to="/safety" className="text-[#4A4238] text-xs hover:text-[#8A8075] transition-colors">
-                Safety
+                {t('footer.safety')}
               </Link>
             </div>
           </div>

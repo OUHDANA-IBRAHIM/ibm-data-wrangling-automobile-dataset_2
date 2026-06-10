@@ -18,6 +18,8 @@ const defaults = {
     gallery_subtitle: 'A glimpse into the magic of Marrakech from above',
     faq_title: 'Frequently Asked Questions',
     faq_subtitle: 'Everything you need to know before your flight',
+    process_title: 'How It Works',
+    process_subtitle: 'Your journey to the skies in three simple steps',
   },
   about: {
     hero_title: 'About Us',

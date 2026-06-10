@@ -37,13 +37,13 @@ function BlogCard({ post }) {
           <div className="absolute inset-0 bg-gradient-to-t from-dark-950 via-transparent to-transparent" />
           <div className="absolute top-4 left-4">
             <span className="text-xs uppercase tracking-wider bg-gold-500 text-dark-950 px-3 py-1.5 rounded-full font-semibold">
-              {post.category?.name || post.category || (post.tags?.[0] || 'General')}
+              {post.category?.name || post.category || (post.tags?.[0] || t('blog.general'))}
             </span>
           </div>
           {post.is_published === false && (
             <div className="absolute top-4 right-4">
               <span className="text-xs bg-gray-500/20 text-gray-400 border border-gray-500/30 px-3 py-1.5 rounded-full font-semibold backdrop-blur-sm">
-                Draft
+                {t('blog.draft')}
               </span>
             </div>
           )}
@@ -57,7 +57,7 @@ function BlogCard({ post }) {
           </span>
           <span className="flex items-center gap-1.5">
             <FaClock className="w-3 h-3" />
-            {'5 min read'}
+            {t('blog.read_time', { minutes: 5 })}
           </span>
         </div>
         <Link to={`/blog/${post.slug}`}>
@@ -221,8 +221,8 @@ function Blog() {
                     className="text-center py-20"
                   >
                     <FaSearch className="w-16 h-16 text-gray-600 mx-auto mb-6" />
-                    <h3 className="text-2xl font-playfair font-bold text-white mb-2">No Articles Found</h3>
-                    <p className="text-gray-400">Try adjusting your search or category filter</p>
+                    <h3 className="text-2xl font-playfair font-bold text-white mb-2">{t('blog.no_articles')}</h3>
+                    <p className="text-gray-400">{t('blog.try_search')}</p>
                   </motion.div>
                 ) : (
                   <motion.div

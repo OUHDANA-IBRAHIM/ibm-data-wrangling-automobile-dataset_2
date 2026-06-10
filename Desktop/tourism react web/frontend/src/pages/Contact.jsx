@@ -15,10 +15,10 @@ import { usePageContent } from '../hooks/usePageContent'
 import { validateEmail, validatePhone, whatsappLink } from '../utils/helpers'
 
 const businessInfo = [
-  { icon: FaMapMarkerAlt, title: 'Address', info: ['47 Rue de la Liberté, Guéliz', 'Marrakech 40000, Morocco'], color: 'text-red-400' },
-  { icon: FaPhone, title: 'Phone', info: ['+212 6XX XXX XXX', '+212 5XX XX XX XX'], color: 'text-green-400' },
-  { icon: FaEnvelope, title: 'Email', info: ['info@marrakechmontgolfiere.com', 'reservations@marrakechmontgolfiere.com'], color: 'text-blue-400' },
-  { icon: FaClock, title: 'Business Hours', info: ['Mon - Sat: 8:00 - 20:00', 'Sunday: 9:00 - 17:00'], color: 'text-gold-400' },
+  { icon: FaMapMarkerAlt, titleKey: 'contact.business.address', info: ['47 Rue de la Liberté, Guéliz', 'Marrakech 40000, Morocco'], color: 'text-red-400' },
+  { icon: FaPhone, titleKey: 'contact.business.phone', info: ['+212 6XX XXX XXX', '+212 5XX XX XX XX'], color: 'text-green-400' },
+  { icon: FaEnvelope, titleKey: 'contact.business.email', info: ['info@marrakechmontgolfiere.com', 'reservations@marrakechmontgolfiere.com'], color: 'text-blue-400' },
+  { icon: FaClock, titleKey: 'contact.business.hours', info: ['Mon - Sat: 8:00 - 20:00', 'Sunday: 9:00 - 17:00'], color: 'text-gold-400' },
 ]
 
 const socialLinks = [
@@ -47,11 +47,11 @@ function Contact() {
 
   const validate = () => {
     const newErrors = {}
-    if (!formData.name.trim()) newErrors.name = 'Name is required'
-    if (!validateEmail(formData.email)) newErrors.email = 'Valid email is required'
-    if (formData.phone && !validatePhone(formData.phone)) newErrors.phone = 'Invalid phone number'
-    if (!formData.subject.trim()) newErrors.subject = 'Subject is required'
-    if (!formData.message.trim()) newErrors.message = 'Message is required'
+    if (!formData.name.trim()) newErrors.name = t('contact.errors.name_required')
+    if (!validateEmail(formData.email)) newErrors.email = t('contact.errors.email_invalid')
+    if (formData.phone && !validatePhone(formData.phone)) newErrors.phone = t('contact.errors.phone_invalid')
+    if (!formData.subject.trim()) newErrors.subject = t('contact.errors.subject_required')
+    if (!formData.message.trim()) newErrors.message = t('contact.errors.message_required')
     setErrors(newErrors)
     return Object.keys(newErrors).length === 0
   }
@@ -134,18 +134,18 @@ function Contact() {
                   >
                     <FaCheckCircle className="w-16 h-16 text-green-400 mx-auto mb-6" />
                     <h3 className="text-2xl font-playfair font-bold text-white mb-2">{t('contact.success')}</h3>
-                    <p className="text-gray-400 mb-8">We will get back to you within 24 hours.</p>
+                    <p className="text-gray-400 mb-8">{t('contact.success_message')}</p>
                     <button
                       onClick={() => setSubmitted(false)}
                       className="btn-secondary"
                     >
-                      Send Another Message
+                      {t('contact.send_another')}
                     </button>
                   </motion.div>
                 ) : (
                   <>
-                    <h2 className="text-2xl font-playfair font-bold text-white mb-2">Send us a Message</h2>
-                    <p className="text-gray-400 text-sm mb-8">Fill out the form below and we will respond within 24 hours.</p>
+                    <h2 className="text-2xl font-playfair font-bold text-white mb-2">{t('contact.form_title')}</h2>
+                    <p className="text-gray-400 text-sm mb-8">{t('contact.form_description')}</p>
                     <form onSubmit={handleSubmit} className="space-y-5">
                       <div className="grid sm:grid-cols-2 gap-5">
                         <div>
@@ -239,7 +239,7 @@ function Contact() {
               {/* Business Info Cards */}
               {businessInfo.map((item, i) => (
                 <motion.div
-                  key={item.title}
+                  key={item.titleKey}
                   variants={staggerContainer}
                   className="luxury-card p-5 flex items-start gap-4 group hover:border-gold-500/30 transition-all"
                 >
@@ -247,7 +247,7 @@ function Contact() {
                     <item.icon className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="text-white font-semibold text-sm mb-1">{item.title}</h3>
+                    <h3 className="text-white font-semibold text-sm mb-1">{t(item.titleKey)}</h3>
                     {item.info.map((line, j) => (
                       <p key={j} className="text-gray-400 text-sm">{line}</p>
                     ))}

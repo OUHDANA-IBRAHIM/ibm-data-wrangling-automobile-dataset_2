@@ -1,14 +1,15 @@
 import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import HeroSection from '../components/home/HeroSection'
+import Statistics from '../components/home/Statistics'
 import AboutPreview from '../components/home/AboutPreview'
 import PopularPackages from '../components/home/PopularPackages'
+import BookingCTA from '../components/home/BookingCTA'
+import HowItWorks from '../components/home/HowItWorks'
 import WhyChooseUs from '../components/home/WhyChooseUs'
-import Statistics from '../components/home/Statistics'
 import TestimonialsSection from '../components/home/TestimonialsSection'
 import GalleryPreview from '../components/home/GalleryPreview'
 import FAQSection from '../components/home/FAQSection'
-import BookingCTA from '../components/home/BookingCTA'
 import InstagramGallery from '../components/home/InstagramGallery'
 import { packagesAPI, testimonialsAPI, galleryAPI, faqAPI } from '../services/api'
 import { usePageContent } from '../hooks/usePageContent'
@@ -35,14 +36,15 @@ const Home = () => {
       transition={{ duration: 0.5 }}
     >
       <HeroSection content={content} />
+      <Statistics />
       <AboutPreview content={content} />
       <PopularPackages packages={packages} content={content} />
+      <BookingCTA content={content} />
+      <HowItWorks content={content} />
       <WhyChooseUs />
-      <Statistics />
       <TestimonialsSection testimonials={testimonials} content={content} />
       <GalleryPreview gallery={gallery} content={content} />
       <FAQSection faqs={faqs} content={content} />
-      <BookingCTA content={content} />
       <InstagramGallery />
     </motion.main>
   )

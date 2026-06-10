@@ -38,10 +38,10 @@ const tabs = [
 
 const defaultSettings = {
   general: { site_name: 'Marrakech Balloon Tourism', site_description: 'Luxury hot air balloon experiences in Marrakech', site_logo: '', site_favicon: '' },
-  appearance: { theme: 'dark', primary_color: '#C86733', secondary_color: '#1A1A1A', font_heading: 'Playfair Display', font_body: 'Montserrat', heading_font_size: 'base', body_font_size: 'base' },
+  appearance: { theme: 'light', primary_color: '#F97316', secondary_color: '#1A1A1A', font_heading: 'Playfair Display', font_body: 'Montserrat', heading_font_size: 'base', body_font_size: 'base' },
   contact: { phone: '+212 6 00 00 00 00', email: 'info@marrakechballoon.com', address: 'Marrakech, Morocco', whatsapp: '+212 6 00 00 00 00' },
   social: { instagram: '', facebook: '', twitter: '', youtube: '', tripadvisor: '' },
-  seo: { meta_title: 'Marrakech Balloon Tourism - Luxury Hot Air Balloon Rides', meta_description: 'Experience the magic of Marrakech from above with our luxury hot air balloon tours.', meta_keywords: 'marrakech, balloon, hot air balloon, luxury, tourism' },
+  seo: { meta_title: 'Marrakech Balloon Tourism - Luxury Hot Air Balloon Rides', meta_description: 'Experience the magic of Marrakech from above with our luxury hot air balloon tours.', meta_keywords: 'marrakech, balloon, hot air balloon, luxury, tourism', google_site_verification: '' },
   email: { smtp_host: '', smtp_port: '587', smtp_user: '', smtp_pass: '', from_email: 'noreply@marrakechballoon.com', from_name: 'Marrakech Balloon' },
 }
 
@@ -78,6 +78,7 @@ const settingKeyMap = {
     meta_title: 'meta_title',
     meta_description: 'meta_description',
     meta_keywords: 'meta_keywords',
+    google_site_verification: 'google_site_verification',
   },
   email: {
     smtp_host: 'smtp_host',
@@ -380,6 +381,12 @@ export default function AdminSettings() {
             <div>
               <label className={labelClass}>Default Meta Keywords</label>
               <input type="text" value={settings.seo.meta_keywords} onChange={(e) => updateField('seo', 'meta_keywords', e.target.value)} className={inputClass} />
+            </div>
+            <div className="border-t border-dark-600 pt-4 mt-4">
+              <label className={labelClass}>Google Site Verification Code</label>
+              <input type="text" value={settings.seo.google_site_verification} onChange={(e) => updateField('seo', 'google_site_verification', e.target.value)}
+                className={inputClass} placeholder="Paste the content value from google-site-verification meta tag" />
+              <p className="text-gray-500 text-xs mt-1">From Google Search Console → Settings → Ownership verification → HTML tag. Paste only the code inside content="...".</p>
             </div>
           </div>
         )}

@@ -46,6 +46,10 @@ const BUILTIN_PAGES = [
       cta: { label: 'Call To Action Section', icon: FiStar, fields: [
         { key: 'page_home_cta_bg', label: 'CTA Background Image', type: 'image' },
       ]},
+      process: { label: 'How It Works Section', icon: FiGrid, fields: [
+        { key: 'page_home_process_title', label: 'Section Title', type: 'text' },
+        { key: 'page_home_process_subtitle', label: 'Section Subtitle', type: 'textarea' },
+      ]},
     },
   },
   {
@@ -152,6 +156,8 @@ const DEFAULT_VALUES = {
   page_home_hero_bg: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&q=80',
   page_home_about_image: 'https://images.unsplash.com/photo-1540541338287-41700207dee6?w=800&q=80',
   page_home_cta_bg: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&q=80',
+  page_home_process_title: 'How It Works',
+  page_home_process_subtitle: 'Your journey to the skies in three simple steps',
   page_home_testimonials_bg: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&q=80',
   page_home_packages_title: 'Our Premium Packages',
   page_home_packages_subtitle: 'Choose your perfect experience from our curated selection',

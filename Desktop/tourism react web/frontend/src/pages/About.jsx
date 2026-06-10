@@ -250,18 +250,18 @@ function About() {
               </div>
             </motion.div>
             <motion.div variants={fadeInRight}>
-              <span className="text-gold-400 uppercase tracking-[0.2em] text-sm font-medium">{content.story_title || t('about.subtitle')}</span>
+              <span className="text-gold-400 uppercase tracking-[0.2em] text-sm font-medium">{content.story_title || t('about.story_title')}</span>
               <h2 className="section-title mt-3 mb-6">
-                {content.story_title || t('about.subtitle')}
+                {content.story_title || t('about.story_title')}
               </h2>
               <p className="text-gray-400 leading-relaxed text-lg mb-6">
                 {t('about.description')}
               </p>
               <p className="text-gray-500 leading-relaxed">
-                {content.story_text || "What began as a passion for aviation and Morocco's breathtaking landscapes has grown into Marrakech's most prestigious balloon experience."}
+                {content.story_text || t('about.story_text')}
               </p>
               <Link to="/packages" className="btn-primary inline-flex items-center gap-2 mt-8">
-                Explore Our Packages
+                {t('about.explore_packages')}
               </Link>
             </motion.div>
           </motion.div>
@@ -284,7 +284,7 @@ function About() {
               </div>
               <h3 className="text-2xl font-playfair font-bold gold-text mb-4">{t('about.mission')}</h3>
               <p className="text-gray-400 leading-relaxed">
-                {content.mission_text || t('about.mission')}
+                {content.mission_text || t('about.mission_text')}
               </p>
             </motion.div>
             <motion.div variants={fadeInUp} className="luxury-card p-8 md:p-10 text-center group hover:border-gold-500/50">
@@ -293,7 +293,7 @@ function About() {
               </div>
               <h3 className="text-2xl font-playfair font-bold gold-text mb-4">{t('about.vision')}</h3>
               <p className="text-gray-400 leading-relaxed">
-                {content.vision_text || t('about.vision')}
+                {content.vision_text || t('about.vision_text')}
               </p>
             </motion.div>
           </motion.div>
@@ -311,9 +311,9 @@ function About() {
           animate={statsRef.controls}
           className="relative z-10 max-w-5xl mx-auto"
         >
-          <h2 className="section-title text-center mb-4">{content.stats_title || 'By the Numbers'}</h2>
+          <h2 className="section-title text-center mb-4">{content.stats_title || t('about.stats_title')}</h2>
           <p className="section-subtitle text-center mb-16">
-            A legacy built on trust, passion, and unforgettable experiences
+            {content.stats_subtitle || t('about.stats_subtitle')}
           </p>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
             {statsData.map((stat) => (
@@ -339,10 +339,10 @@ function About() {
             animate={heroRef.controls}
             className="text-center mb-16"
           >
-            <span className="text-gold-400 uppercase tracking-[0.2em] text-sm font-medium">{content.team_title || 'Our Team'}</span>
-            <h2 className="section-title mt-3 mb-4">{content.team_title || 'Meet the People Behind the Magic'}</h2>
+            <span className="text-gold-400 uppercase tracking-[0.2em] text-sm font-medium">{content.team_title || t('about.team_title')}</span>
+            <h2 className="section-title mt-3 mb-4">{content.team_title || t('about.team_heading')}</h2>
             <p className="section-subtitle">
-              {content.team_subtitle || 'A passionate team dedicated to creating your perfect Marrakech experience'}
+              {content.team_subtitle || t('about.team_subtitle')}
             </p>
           </motion.div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
@@ -376,10 +376,10 @@ function About() {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
-            <span className="text-gold-400 uppercase tracking-[0.2em] text-sm font-medium">Our Journey</span>
-            <h2 className="section-title mt-3 mb-4">Experience Timeline</h2>
+            <span className="text-gold-400 uppercase tracking-[0.2em] text-sm font-medium">{t('about.timeline_label')}</span>
+            <h2 className="section-title mt-3 mb-4">{t('about.timeline_title')}</h2>
             <p className="section-subtitle">
-              From a single balloon to Morocco's premier balloon experience
+              {t('about.timeline_subtitle')}
             </p>
           </motion.div>
           <div className="space-y-12 md:space-y-0 relative">
@@ -402,10 +402,10 @@ function About() {
           >
             <motion.div variants={fadeInUp} className="text-center mb-16">
               <FaShieldAlt className="w-10 h-10 text-gold-400 mx-auto mb-4" />
-              <span className="text-gold-400 uppercase tracking-[0.2em] text-sm font-medium">Safety First</span>
-              <h2 className="section-title mt-3 mb-4">Safety & Certifications</h2>
+              <span className="text-gold-400 uppercase tracking-[0.2em] text-sm font-medium">{t('about.safety_label')}</span>
+              <h2 className="section-title mt-3 mb-4">{t('about.safety_title')}</h2>
               <p className="section-subtitle">
-                Your safety is our highest priority. We maintain the strictest international standards.
+                {t('about.safety_subtitle')}
               </p>
             </motion.div>
             <motion.div variants={staggerContainer} className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-12">
@@ -424,11 +424,9 @@ function About() {
               <div className="flex flex-col md:flex-row items-start gap-6">
                 <FaUserTie className="w-12 h-12 text-gold-400 flex-shrink-0" />
                 <div>
-                  <h3 className="text-xl font-playfair font-bold text-white mb-2">Meet Our Safety Team</h3>
+                  <h3 className="text-xl font-playfair font-bold text-white mb-2">{t('about.safety_team_title')}</h3>
                   <p className="text-gray-400 leading-relaxed">
-                    Our dedicated safety team conducts rigorous pre-flight inspections daily. Every balloon and
-                    piece of equipment undergoes meticulous checks. Our pilots hold international certifications
-                    and undergo continuous training to ensure your experience is not just magical, but safe.
+                    {t('about.safety_team_text')}
                   </p>
                 </div>
               </div>
@@ -450,17 +448,17 @@ function About() {
         >
           <FaCalendarCheck className="w-12 h-12 text-gold-400 mx-auto mb-6" />
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-playfair font-bold text-white mb-6 text-shadow-lg">
-            Ready to <span className="gold-text">Soar</span> Above Marrakech?
+            {t('about.cta_heading')}
           </h2>
           <p className="text-lg md:text-xl text-gray-300 mb-10 max-w-2xl mx-auto">
-            {content.cta_text || 'Book your luxury hot air balloon experience today and create memories that will last a lifetime.'}
+            {content.cta_text || t('about.cta_text')}
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link to="/booking" className="btn-primary text-lg px-10 py-4">
-              Book Your Flight
+              {t('about.cta_book')}
             </Link>
             <Link to="/contact" className="btn-secondary text-lg px-10 py-4">
-              Contact Us
+              {t('about.cta_contact')}
             </Link>
           </div>
         </motion.div>

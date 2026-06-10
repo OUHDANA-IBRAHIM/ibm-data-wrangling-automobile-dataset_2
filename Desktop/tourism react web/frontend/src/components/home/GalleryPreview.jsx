@@ -59,7 +59,7 @@ const GalleryPreview = ({ gallery: apiGallery, content = {} }) => {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <span className="section-label">Gallery</span>
+          <span className="section-label">{t('gallery.title')}</span>
           <h2 className="section-title mt-4">{content.gallery_title || t('gallery.title')}</h2>
           <p className="text-base md:text-lg text-[#8A8075] font-light max-w-2xl mx-auto mt-4">{content.gallery_subtitle || t('gallery.subtitle')}</p>
           <div className="divider-luxury mx-auto mt-6" />

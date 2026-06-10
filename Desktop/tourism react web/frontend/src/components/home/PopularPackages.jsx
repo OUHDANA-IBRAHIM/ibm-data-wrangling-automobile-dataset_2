@@ -3,110 +3,68 @@ import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { Swiper, SwiperSlide } from 'swiper/react'
 import { Autoplay, Pagination } from 'swiper/modules'
-import { HiClock, HiUser, HiStar, HiCheck } from 'react-icons/hi'
+import { HiClock, HiStar, HiCheck } from 'react-icons/hi'
 import { FiArrowRight } from 'react-icons/fi'
 import 'swiper/css'
 import 'swiper/css/pagination'
 
 const packages = [
-  {
-    slug: 'classic-30',
-    nameKey: 'packages.classic30',
-    price: 180,
-    duration: '30 min',
-    capacity: '2-6',
-    rating: 4.8,
-    badge: 'Popular',
-    features: ['Hotel pickup & drop-off', '30-min balloon flight', 'Traditional breakfast', 'Flight certificate'],
-    gradient: 'from-[#C9A84C]/15',
-  },
-  {
-    slug: 'vip',
-    nameKey: 'packages.vip',
-    price: 350,
-    duration: '60 min',
-    capacity: '2-4',
-    rating: 4.9,
-    badge: 'Premium',
-    features: ['Private VIP transfer', '60-min balloon flight', 'Champagne breakfast', 'Professional photos', 'Flight certificate'],
-    gradient: 'from-[#E07A3C]/15',
-  },
-  {
-    slug: 'royal',
-    nameKey: 'packages.royal',
-    price: 590,
-    duration: '90 min',
-    capacity: '2-3',
-    rating: 5.0,
-    badge: 'Luxury',
-    features: ['Luxury car transfer', '90-min extended flight', 'Gourmet champagne brunch', 'Professional video & photos', 'Commemorative gift', 'VIP treatment'],
-    gradient: 'from-[#C86733]/20',
-  },
+  { slug: 'classic-30', nameKey: 'packages.classic30', price: 180, duration: '30 min', capacity: '2-6 guests', rating: 4.8, badge: 'Popular',
+    features: ['Hotel pickup & drop-off', '30-min balloon flight', 'Traditional breakfast', 'Flight certificate'] },
+  { slug: 'vip', nameKey: 'packages.vip', price: 350, duration: '60 min', capacity: '2-4 guests', rating: 4.9, badge: 'Premium',
+    features: ['Private VIP transfer', '60-min balloon flight', 'Champagne breakfast', 'Professional photos', 'Flight certificate'] },
+  { slug: 'royal', nameKey: 'packages.royal', price: 590, duration: '90 min', capacity: '2-3 guests', rating: 5.0, badge: 'Luxury',
+    features: ['Luxury car transfer', '90-min extended flight', 'Gourmet brunch', 'Video & photos', 'VIP treatment'] },
 ]
 
-const PackageCard = ({ pkg, index, content }) => {
+const PackageCard = ({ pkg, index }) => {
   const { t } = useTranslation()
+  const badgeColors = {
+    Popular: 'bg-orange-100 text-orange-700 border-orange-200',
+    Premium: 'bg-amber-100 text-amber-700 border-amber-200',
+    Luxury: 'bg-yellow-100 text-yellow-700 border-yellow-200',
+  }
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 60 }}
+      initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-50px' }}
-      transition={{ delay: index * 0.15, duration: 0.6 }}
-      className="group relative"
+      viewport={{ once: true, margin: '-30px' }}
+      transition={{ delay: index * 0.12, duration: 0.5 }}
+      className="group"
     >
-      <div className={`absolute inset-0 bg-gradient-to-b ${pkg.gradient} to-transparent rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500`} />
-      <div className="relative card-luxury p-6 md:p-8 h-full flex flex-col">
-        <div className="flex items-start justify-between mb-6">
-          <span className={`inline-block px-3 py-1 text-[10px] uppercase tracking-widest rounded-full font-medium ${
-            pkg.badge === 'Luxury' ? 'bg-[#C86733]/20 text-[#E8D5C4] border border-[#C86733]/30' :
-            pkg.badge === 'Premium' ? 'bg-[#E07A3C]/20 text-[#E8D5C4] border border-[#E07A3C]/30' :
-            'bg-white/[0.05] text-[#8A8075] border border-white/10'}`}
-          >
+      <div className="card-luxury p-6 md:p-8 h-full flex flex-col">
+        <span className="absolute top-4 right-6 text-5xl font-display font-bold text-orange-100">{(index + 1).toString().padStart(2, '0')}</span>
+        <div className="flex items-start justify-between mb-5">
+          <span className={`inline-block px-3 py-1 text-[10px] uppercase tracking-widest rounded-full font-semibold border ${badgeColors[pkg.badge] || 'bg-gray-100 text-gray-600'}`}>
             {pkg.badge}
           </span>
-          <div className="flex items-center gap-1 text-[#C4A27A]">
-            <HiStar className="w-4 h-4" />
-            <span className="text-sm font-medium">{pkg.rating}</span>
+          <div className="flex items-center gap-1 text-amber-500">
+            <HiStar className="w-4 h-4 fill-current" />
+            <span className="text-sm font-semibold">{pkg.rating}</span>
           </div>
         </div>
-
-        <h3 className="text-xl md:text-2xl font-display font-bold text-[#FAF5EF] group-hover:text-[#E8D5C4] transition-colors duration-300">
-          {pkg.nameKey ? t(pkg.nameKey) : pkg.title}
-        </h3>
-
-        <div className="flex items-center gap-4 mt-4 text-sm text-[#8A8075]">
-          <span className="flex items-center gap-1.5">
-            <HiClock className="w-4 h-4 text-[#C4A27A]" />
-            {pkg.duration}
-          </span>
-          <span className="flex items-center gap-1.5">
-            <HiUser className="w-4 h-4 text-[#C4A27A]" />
-            Up to {pkg.capacity}
-          </span>
+        <h3 className="text-xl md:text-2xl font-display font-bold text-gray-900 mb-2">{t(pkg.nameKey)}</h3>
+        <div className="flex items-center gap-4 text-sm text-gray-500 mb-5">
+          <span className="flex items-center gap-1.5"><HiClock className="w-4 h-4 text-orange-400" />{pkg.duration}</span>
+          <span>{pkg.capacity}</span>
         </div>
-
-        <div className="mt-6 space-y-3 flex-1">
-          {pkg.features.map((feature, i) => (
-            <div key={i} className="flex items-start gap-3">
-              <HiCheck className="w-4 h-4 text-[#C4A27A] mt-0.5 shrink-0" />
-              <span className="text-sm text-[#8A8075]">{feature}</span>
+        <div className="space-y-2.5 flex-1">
+          {pkg.features.map((f, i) => (
+            <div key={i} className="flex items-start gap-2.5">
+              <HiCheck className="w-4 h-4 text-orange-500 mt-0.5 shrink-0" />
+              <span className="text-sm text-gray-600">{f}</span>
             </div>
           ))}
         </div>
-
-        <div className="mt-8 pt-6 border-t border-white/[0.05]">
-          <div className="flex items-end justify-between mb-4">
-            <div>
-              <span className="text-sm text-[#605040]">{t('packages.from')}</span>
-              <div className="text-2xl md:text-3xl font-bold text-gradient-terracotta">
-                ${pkg.price}
-                <span className="text-sm text-[#605040] font-normal">/person</span>
-              </div>
-            </div>
+        <div className="mt-6 pt-5 border-t border-gray-100 flex items-center justify-between">
+          <div>
+            <span className="text-xs text-gray-400 uppercase tracking-wider">From</span>
+            <div className="text-2xl font-display font-bold text-orange-500">&euro;{pkg.price}</div>
           </div>
-          <Link to={`/packages/${pkg.slug}`} className="btn-luxury text-xs block w-full text-center py-3">
-            {t('packages.book')}
+          <Link to={`/packages/${pkg.slug}`}
+            className="group inline-flex items-center gap-2 bg-orange-500 text-white text-sm font-medium px-5 py-2.5 rounded-full hover:bg-orange-600 transition-all shadow-sm shadow-orange-500/20">
+            Book Now <FiArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
           </Link>
         </div>
       </div>
@@ -114,73 +72,37 @@ const PackageCard = ({ pkg, index, content }) => {
   )
 }
 
-const PopularPackages = ({ packages: apiPackages, content = {} }) => {
+const PopularPackages = ({ packages: apiPkgs, content = {} }) => {
   const { t } = useTranslation()
-  const displayPackages = apiPackages ? apiPackages.map((p, i) => ({
-    slug: p.slug,
-    nameKey: null,
-    title: p.title,
-    price: p.sale_price || p.price,
-    duration: p.duration,
-    capacity: `Up to ${p.max_participants}`,
-    rating: 4.8,
-    badge: p.is_featured ? (i === 0 ? 'Popular' : i === 1 ? 'Premium' : 'Luxury') : null,
-    features: (p.features || []).map(f => typeof f === 'string' ? f : f.feature),
-    gradient: ['from-[#C9A84C]/15', 'from-[#E07A3C]/15', 'from-[#C86733]/20'][i] || 'from-[#C9A84C]/15',
-    image: p.images?.[0]?.image_url,
-  })) : packages
+  const display = apiPkgs?.length ? apiPkgs.map(p => ({
+    slug: p.slug, nameKey: p.title, title: p.title, price: p.price || p.sale_price,
+    duration: p.duration, capacity: `Up to ${p.max_participants || 6} guests`,
+    rating: 4.9, badge: p.is_featured ? 'Premium' : 'Popular',
+    features: Array.isArray(p.includes) ? p.includes : Array.isArray(p.features) ? p.features.map(f => typeof f === 'string' ? f : f.feature) : [],
+  })).slice(0, 3) : packages
 
   return (
-    <section className="relative py-24 md:py-32 overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-b from-[#0A0A0A] via-[#0D0C0A]/50 to-[#0A0A0A]" />
-      <div className="relative max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
+    <section className="py-24 md:py-32 bg-gray-50">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+        <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
+          transition={{ duration: 0.6 }} className="text-center mb-16">
           <span className="section-label">{content.packages_title || t('packages.title')}</span>
-          <h2 className="section-title mt-4">{content.packages_subtitle || t('packages.subtitle')}</h2>
+          <h2 className="section-title mt-3">{t('home.choose_experience_title')}</h2>
+          <p className="section-subtitle text-center mx-auto mt-4">{content.packages_subtitle || t('home.choose_experience_subtitle')}</p>
           <div className="divider-luxury mx-auto mt-6" />
         </motion.div>
 
-        <div className="hidden lg:grid lg:grid-cols-3 gap-8">
-          {displayPackages.map((pkg, index) => (
-            <PackageCard key={pkg.slug} pkg={pkg} index={index} />
-          ))}
-        </div>
+        {display?.length > 0 ? (
+          <div className="grid md:grid-cols-3 gap-6 lg:gap-8">
+            {display.map((pkg, i) => <PackageCard key={pkg.slug || i} pkg={pkg} index={i} />)}
+          </div>
+        ) : null}
 
-        <div className="lg:hidden">
-          <Swiper
-            modules={[Autoplay, Pagination]}
-            spaceBetween={20}
-            slidesPerView={1.1}
-            centeredSlides
-            autoplay={{ delay: 4000, disableOnInteraction: false }}
-            pagination={{ clickable: true }}
-            breakpoints={{ 640: { slidesPerView: 1.3 }, 768: { slidesPerView: 1.5 } }}
-          >
-            {displayPackages.map((pkg, index) => (
-              <SwiperSlide key={pkg.slug} className="pb-12">
-                <PackageCard pkg={pkg} index={index} />
-              </SwiperSlide>
-            ))}
-          </Swiper>
-        </div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.5, duration: 0.6 }}
-          className="text-center mt-12"
-        >
-          <Link to="/packages" className="btn-outline inline-flex items-center gap-2">
-            {t('common.viewMore')} <FiArrowRight className="w-3.5 h-3.5" />
+        <div className="text-center mt-12">
+          <Link to="/packages" className="inline-flex items-center gap-2 border-2 border-orange-400 text-orange-600 font-medium px-8 py-3.5 rounded-full hover:bg-orange-50 hover:border-orange-500 transition-all text-sm uppercase tracking-wider">
+            View All Packages <FiArrowRight className="w-4 h-4" />
           </Link>
-        </motion.div>
+        </div>
       </div>
     </section>
   )

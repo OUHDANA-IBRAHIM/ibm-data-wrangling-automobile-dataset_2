@@ -3,6 +3,7 @@
     "home": "Home",
     "about": "About Us",
     "packages": "Packages",
+    "allPackages": "All Packages",
     "gallery": "Gallery",
     "blog": "Blog",
     "contact": "Contact",
@@ -15,13 +16,19 @@
     "description": "Discover the breathtaking beauty of Marrakech from a hot air balloon. An unforgettable journey above the deserts, mountains, and ancient medina.",
     "cta": "Book Your Flight",
     "explore": "Explore Packages",
-    "video": "Watch Video"
+    "video": "Watch Video",
+    "scroll": "Scroll",
+    "viewPackages": "View Packages",
+    "location": "Marrakech, Morocco"
   },
   "about": {
     "title": "About Us",
     "subtitle": "Marrakech's Premier Balloon Experience",
     "description": "With over 15 years of experience, we provide the most luxurious and safe hot air balloon experiences in Marrakech.",
     "mission": "Our mission is to offer an exceptional aerial experience that combines luxury, safety, and the magical beauty of Marrakech.",
+    "story_title": "Our Story",
+    "story_text": "What began as a passion for aviation and Morocco's breathtaking landscapes has grown into Marrakech's most prestigious balloon experience.",
+    "learn_more": "Learn More About Us",
     "stats": {
       "flights": "Happy Flights",
       "guests": "Guests Served",
@@ -61,7 +68,11 @@
     "notes": "Special Requests",
     "submit": "Confirm Booking",
     "success": "Booking confirmed! We'll contact you shortly.",
-    "whatsapp": "Book via WhatsApp"
+    "whatsapp": "Book via WhatsApp",
+    "cta_title": "Ready for an Unforgettable Experience?",
+    "cta_text": "Join thousands of happy travelers who have experienced the magic of Marrakech from the sky.",
+    "cta_button": "Book Your Flight",
+    "cta_contact": "Contact Us"
   },
   "gallery": {
     "title": "Our Gallery",
@@ -69,7 +80,10 @@
     "all": "All",
     "photos": "Photos",
     "videos": "Videos",
-    "viewAll": "View Full Gallery"
+    "viewAll": "View Full Gallery",
+    "instagram_title": "Follow Us on Instagram",
+    "instagram_subtitle": "Tag us in your photos for a chance to be featured",
+    "follow_handle": "Follow @marrakechballoon"
   },
   "blog": {
     "title": "Our Blog",
@@ -78,7 +92,23 @@
     "recent": "Recent Posts",
     "categories": "Categories",
     "tags": "Tags",
-    "search": "Search articles..."
+    "search": "Search articles...",
+    "draft": "Draft",
+    "read_time": "{{minutes}} min read",
+    "read_time_short": "5 min read",
+    "not_found_title": "Article Not Found",
+    "not_found_message": "The article you are looking for does not exist.",
+    "back_to_blog": "Back to Blog",
+    "leave_comment": "Leave a Comment",
+    "placeholder_name": "Your Name",
+    "placeholder_email": "Your Email",
+    "placeholder_comment": "Write your comment...",
+    "post_comment": "Post Comment",
+    "share": "Share",
+    "link_copied": "Link copied!",
+    "comment_posted": "Comment posted successfully!",
+    "comment_failed": "Failed to post comment",
+    "reply": "Reply"
   },
   "contact": {
     "title": "Contact Us",
@@ -136,5 +166,25 @@
     "expertiseDesc": "Over 15 years of providing unforgettable balloon experiences",
     "views": "Breathtaking Views",
     "viewsDesc": "Witness the sunrise over the Atlas Mountains and Marrakech"
+  },
+  "home": {
+    "choose_experience_title": "Choose Your Experience",
+    "choose_experience_subtitle": "Select from our curated collection of luxury balloon flights"
+  },
+  "howItWorks": {
+    "title": "How It Works",
+    "subtitle": "Your journey to the skies in three simple steps",
+    "step1": "Reservation",
+    "step2": "Service Delivery",
+    "step3": "Success",
+    "step1Desc": "Choose your preferred date, package, and number of guests. Secure your booking online in just a few clicks.",
+    "step2Desc": "Our team picks you up from your hotel. Enjoy a pre-flight briefing, then soar above Marrakech at sunrise.",
+    "step3Desc": "Land safely, celebrate with a champagne toast, receive your flight certificate, and take home unforgettable memories."
+  },
+  "stats": {
+    "years": "Years Experience",
+    "team": "Team Members",
+    "balloons": "Balloons",
+    "guests": "Happy Guests"
   }
 }

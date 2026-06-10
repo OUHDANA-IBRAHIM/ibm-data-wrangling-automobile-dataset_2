@@ -42,9 +42,8 @@ export default function AdminLogin() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0A0A0A] flex items-center justify-center px-4 relative overflow-hidden">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,_rgba(200,103,51,0.12)_0%,_transparent_50%),radial-gradient(ellipse_at_bottom_right,_rgba(201,168,76,0.08)_0%,_transparent_50%)]" />
-      <div className="absolute top-1/4 left-1/3 w-[500px] h-[500px] bg-[#C86733]/5 rounded-full blur-[120px]" />
+    <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4 relative overflow-hidden">
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,_rgba(249,115,22,0.10)_0%,_transparent_50%),radial-gradient(ellipse_at_bottom_right,_rgba(245,158,11,0.08)_0%,_transparent_50%)]" />
 
       <motion.div
         initial={{ opacity: 0, y: 30 }}
@@ -61,8 +60,8 @@ export default function AdminLogin() {
           >
             <FiShield className="w-7 h-7 text-white" />
           </motion.div>
-          <h1 className="text-3xl font-bold text-white tracking-tight">Admin Access</h1>
-          <p className="text-[#B0A8A0] mt-2 text-sm">Marrakech Balloon Tourism Dashboard</p>
+          <h1 className="text-3xl font-bold text-gray-900 tracking-tight">Admin Access</h1>
+          <p className="text-gray-500 mt-2 text-sm">Marrakech Balloon Tourism Dashboard</p>
         </div>
 
         <motion.form
@@ -70,7 +69,7 @@ export default function AdminLogin() {
           animate={{ opacity: 1 }}
           transition={{ delay: 0.3 }}
           onSubmit={handleSubmit}
-          className="bg-[#111]/80 backdrop-blur-xl border border-[#222] rounded-2xl p-8 space-y-5 shadow-2xl"
+          className="bg-white/95 backdrop-blur-xl border border-gray-200 rounded-2xl p-8 space-y-5 shadow-xl shadow-gray-200/70"
         >
           {error && (
             <motion.div
@@ -83,14 +82,14 @@ export default function AdminLogin() {
           )}
 
           <div>
-            <label className="block text-xs uppercase tracking-widest text-[#B0A8A0] mb-2">Email</label>
+            <label className="block text-xs uppercase tracking-widest text-gray-500 mb-2">Email</label>
             <div className="relative">
-              <FiMail className="absolute left-4 top-1/2 -translate-y-1/2 text-[#605040]" />
+              <FiMail className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" />
               <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full bg-[#0A0A0A] border border-[#222] text-white rounded-xl pl-11 pr-4 py-3.5 focus:outline-none focus:border-[#C86733] focus:ring-1 focus:ring-[#C86733]/30 transition-all text-sm"
+                className="w-full bg-white border border-gray-200 text-gray-900 placeholder:text-gray-400 rounded-xl pl-11 pr-4 py-3.5 focus:outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 transition-all text-sm"
                 placeholder="Morocco@gmail.com"
                 required
               />
@@ -98,21 +97,21 @@ export default function AdminLogin() {
           </div>
 
           <div>
-            <label className="block text-xs uppercase tracking-widest text-[#B0A8A0] mb-2">Password</label>
+            <label className="block text-xs uppercase tracking-widest text-gray-500 mb-2">Password</label>
             <div className="relative">
-              <FiLock className="absolute left-4 top-1/2 -translate-y-1/2 text-[#605040]" />
+              <FiLock className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" />
               <input
                 type={showPassword ? 'text' : 'password'}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full bg-[#0A0A0A] border border-[#222] text-white rounded-xl pl-11 pr-12 py-3.5 focus:outline-none focus:border-[#C86733] focus:ring-1 focus:ring-[#C86733]/30 transition-all text-sm"
+                className="w-full bg-white border border-gray-200 text-gray-900 placeholder:text-gray-400 rounded-xl pl-11 pr-12 py-3.5 focus:outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 transition-all text-sm"
                 placeholder="••••••••"
                 required
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-[#605040] hover:text-[#B0A8A0] transition-colors"
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700 transition-colors"
               >
                 {showPassword ? <FiEyeOff size={16} /> : <FiEye size={16} />}
               </button>
@@ -136,16 +135,16 @@ export default function AdminLogin() {
             )}
           </motion.button>
 
-          <div className="pt-4 border-t border-[#222]">
-            <p className="text-center text-xs text-[#605040] uppercase tracking-wider mb-3">Demo Credentials</p>
-            <div className="bg-[#0A0A0A] rounded-xl p-3 space-y-1.5">
+          <div className="pt-4 border-t border-gray-200">
+            <p className="text-center text-xs text-gray-500 uppercase tracking-wider mb-3">Demo Credentials</p>
+            <div className="bg-gray-50 border border-gray-200 rounded-xl p-3 space-y-1.5">
               <div className="flex justify-between text-xs">
-                <span className="text-[#605040]">Email:</span>
-                <span className="text-[#E8D5C4] font-mono">Morocco@gmail.com</span>
+                <span className="text-gray-500">Email:</span>
+                <span className="text-gray-900 font-mono">Morocco@gmail.com</span>
               </div>
               <div className="flex justify-between text-xs">
-                <span className="text-[#605040]">Password:</span>
-                <span className="text-[#E8D5C4] font-mono">Morocco123</span>
+                <span className="text-gray-500">Password:</span>
+                <span className="text-gray-900 font-mono">Morocco123</span>
               </div>
             </div>
           </div>

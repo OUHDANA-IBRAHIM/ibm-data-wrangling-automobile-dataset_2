@@ -58,7 +58,7 @@ function BlogPost() {
     if (platform === 'copy') {
       navigator.clipboard.writeText(url)
       setCopied(true)
-      toast.success('Link copied!')
+      toast.success(t('blog.link_copied'))
       setTimeout(() => setCopied(false), 2000)
       return
     }
@@ -71,9 +71,9 @@ function BlogPost() {
     try {
       await blogAPI.createComment(post.id, { author_name: commentForm.name, author_email: commentForm.email || 'guest@example.com', content: commentForm.comment })
       setCommentForm({ name: '', email: '', comment: '' })
-      toast.success('Comment posted successfully!')
+      toast.success(t('blog.comment_posted'))
     } catch {
-      toast.error('Failed to post comment')
+      toast.error(t('blog.comment_failed'))
     }
   }
 
@@ -92,9 +92,9 @@ function BlogPost() {
     return (
       <div className="min-h-screen bg-dark-950 flex items-center justify-center">
         <div className="text-center">
-          <h2 className="text-3xl font-playfair font-bold text-white mb-4">Article Not Found</h2>
-          <p className="text-gray-400 mb-8">The article you are looking for does not exist.</p>
-          <Link to="/blog" className="btn-primary">Back to Blog</Link>
+          <h2 className="text-3xl font-playfair font-bold text-white mb-4">{t('blog.not_found_title')}</h2>
+          <p className="text-gray-400 mb-8">{t('blog.not_found_message')}</p>
+          <Link to="/blog" className="btn-primary">{t('blog.back_to_blog')}</Link>
         </div>
       </div>
     )
@@ -120,7 +120,7 @@ function BlogPost() {
         <div className="max-w-4xl mx-auto">
           <Link to="/blog" className="inline-flex items-center gap-2 text-gray-400 hover:text-gold-400 transition-colors text-sm">
             <FaArrowLeft className="w-3 h-3" />
-            Back to Blog
+            {t('blog.back_to_blog')}
           </Link>
         </div>
       </div>
@@ -144,7 +144,7 @@ function BlogPost() {
               {post.category_name || post.category?.name || post.category}
             </span>
             <span className="text-xs text-gray-500 flex items-center gap-1.5">
-              <FaClock className="w-3 h-3" /> {post.read_time || post.readTime || ''}
+              <FaClock className="w-3 h-3" /> {post.read_time || post.readTime || t('blog.read_time_short')}
             </span>
           </div>
           <h1 className="text-3xl md:text-5xl lg:text-6xl font-playfair font-bold text-white mb-4 text-shadow-lg">
@@ -223,11 +223,11 @@ function BlogPost() {
 
                 {/* Comment Form */}
                 <form onSubmit={handleCommentSubmit} className="luxury-card p-6 mb-8">
-                  <h3 className="text-lg font-semibold text-white mb-4">Leave a Comment</h3>
+                  <h3 className="text-lg font-semibold text-white mb-4">{t('blog.leave_comment')}</h3>
                   <div className="grid sm:grid-cols-2 gap-4 mb-4">
                     <input
                       type="text"
-                      placeholder="Your Name"
+                      placeholder={t('blog.placeholder_name')}
                       value={commentForm.name}
                       onChange={(e) => setCommentForm({ ...commentForm, name: e.target.value })}
                       className="input-field"
@@ -235,14 +235,14 @@ function BlogPost() {
                     />
                     <input
                       type="email"
-                      placeholder="Your Email"
+                      placeholder={t('blog.placeholder_email')}
                       value={commentForm.email}
                       onChange={(e) => setCommentForm({ ...commentForm, email: e.target.value })}
                       className="input-field"
                     />
                   </div>
                   <textarea
-                    placeholder="Write your comment..."
+                    placeholder={t('blog.placeholder_comment')}
                     value={commentForm.comment}
                     onChange={(e) => setCommentForm({ ...commentForm, comment: e.target.value })}
                     className="input-field mb-4"
@@ -251,7 +251,7 @@ function BlogPost() {
                   />
                   <button type="submit" className="btn-primary inline-flex items-center gap-2">
                     <FaComment className="w-4 h-4" />
-                    Post Comment
+                    {t('blog.post_comment')}
                   </button>
                 </form>
 
@@ -281,7 +281,7 @@ function BlogPost() {
                               <FaHeart className="w-3 h-3" /> {comment.likes}
                             </button>
                             <button className="text-xs text-gray-500 hover:text-gold-400 transition-colors flex items-center gap-1">
-                              <FaReply className="w-3 h-3" /> Reply
+                              <FaReply className="w-3 h-3" /> {t('blog.reply')}
                             </button>
                           </div>
                         </div>
@@ -295,7 +295,7 @@ function BlogPost() {
             {/* Sticky Share Bar */}
             <div className="order-1 lg:order-2">
               <div className="lg:sticky lg:top-32 flex lg:flex-col items-center gap-3">
-                <span className="text-xs text-gray-500 uppercase tracking-wider hidden lg:block">Share</span>
+                <span className="text-xs text-gray-500 uppercase tracking-wider hidden lg:block">{t('blog.share')}</span>
                 {[
                   { icon: FaFacebook, action: 'facebook', color: 'hover:text-blue-500' },
                   { icon: FaTwitter, action: 'twitter', color: 'hover:text-sky-400' },

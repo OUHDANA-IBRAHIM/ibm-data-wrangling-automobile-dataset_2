@@ -40,15 +40,13 @@ export default function AdminLayout() {
   }
 
   return (
-    <div className="min-h-screen bg-dark-950 flex">
+    <div className="admin-shell min-h-screen bg-gray-50 flex">
       <AnimatePresence mode="wait">
         {mobileOpen && (
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
+            initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
             onClick={() => setMobileOpen(false)}
-            className="fixed inset-0 bg-black/60 z-40 lg:hidden"
+            className="fixed inset-0 bg-black/50 z-40 lg:hidden"
           />
         )}
       </AnimatePresence>
@@ -56,27 +54,23 @@ export default function AdminLayout() {
       <motion.aside
         initial={false}
         animate={{ width: sidebarOpen ? 260 : 72 }}
-        className={`fixed lg:static inset-y-0 left-0 z-50 bg-dark-900 border-r border-dark-700 flex flex-col transition-all duration-300 ${
+        className={`fixed lg:static inset-y-0 left-0 z-50 bg-white border-r border-gray-200 flex flex-col transition-all duration-300 shadow-sm ${
           mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         }`}
       >
-        <div className="flex items-center gap-3 px-4 h-16 border-b border-dark-700">
-          <div className="w-9 h-9 bg-gradient-gold rounded-lg flex items-center justify-center flex-shrink-0">
+        <div className="flex items-center gap-3 px-4 h-16 border-b border-gray-200">
+          <div className="w-9 h-9 bg-orange-500 rounded-xl flex items-center justify-center flex-shrink-0 shadow-md shadow-orange-500/20">
             <span className="text-sm">🎈</span>
           </div>
           {sidebarOpen && (
-            <motion.span
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="font-playfair text-white text-lg whitespace-nowrap"
-            >
+            <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+              className="font-playfair text-gray-900 text-lg font-bold whitespace-nowrap">
               Admin Panel
             </motion.span>
           )}
         </div>
 
-        <nav className="flex-1 overflow-y-auto py-4 px-3 space-y-1 scrollbar-thin">
+        <nav className="flex-1 overflow-y-auto py-3 px-3 space-y-0.5">
           {menuItems.map((item) => (
             <NavLink
               key={item.path}
@@ -84,62 +78,50 @@ export default function AdminLayout() {
               end={item.end}
               onClick={() => setMobileOpen(false)}
               className={({ isActive }) =>
-                `flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all duration-200 group ${
+                `flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-200 ${
                   isActive
-                    ? 'bg-primary-500/10 text-primary-500 border border-primary-500/20'
-                    : 'text-gray-400 hover:text-white hover:bg-dark-700/50 border border-transparent'
+                    ? 'bg-orange-50 text-orange-600 font-semibold border border-orange-200'
+                    : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50 border border-transparent'
                 }`
               }
             >
-              <item.icon size={20} className="flex-shrink-0" />
-              {sidebarOpen && (
-                <span className="text-sm font-medium whitespace-nowrap">{item.label}</span>
-              )}
+              <item.icon size={18} className="flex-shrink-0" />
+              {sidebarOpen && <span className="text-sm whitespace-nowrap">{item.label}</span>}
             </NavLink>
           ))}
         </nav>
 
-        <div className="p-3 border-t border-dark-700">
-          <button
-            onClick={() => setSidebarOpen(!sidebarOpen)}
-            className="hidden lg:flex w-full items-center justify-center p-2 text-gray-400 hover:text-white hover:bg-dark-700/50 rounded-lg transition-all"
-          >
+        <div className="p-3 border-t border-gray-200">
+          <button onClick={() => setSidebarOpen(!sidebarOpen)}
+            className="hidden lg:flex w-full items-center justify-center p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-50 rounded-lg transition-all">
             <FiChevronLeft size={18} className={`transition-transform ${!sidebarOpen && 'rotate-180'}`} />
           </button>
         </div>
       </motion.aside>
 
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="h-16 bg-dark-900/80 backdrop-blur-xl border-b border-dark-700 flex items-center justify-between px-4 lg:px-6 sticky top-0 z-30">
-          <button
-            onClick={() => setMobileOpen(true)}
-            className="lg:hidden text-gray-400 hover:text-white p-2"
-          >
+        <header className="h-16 bg-white/95 backdrop-blur-xl border-b border-gray-200 flex items-center justify-between px-4 lg:px-6 sticky top-0 z-30">
+          <button onClick={() => setMobileOpen(true)} className="lg:hidden text-gray-600 p-2">
             <FiMenu size={22} />
           </button>
-
           <div className="flex-1" />
-
           <div className="flex items-center gap-3">
-            <button className="relative p-2 text-gray-400 hover:text-white hover:bg-dark-700/50 rounded-lg transition-all">
-              <FiBell size={20} />
-              <span className="absolute top-1 right-1 w-2 h-2 bg-primary-500 rounded-full" />
+            <button className="relative p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-50 rounded-lg transition-all">
+              <FiBell size={18} />
+              <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-orange-500 rounded-full" />
             </button>
-            <div className="flex items-center gap-3 pl-3 border-l border-dark-600">
-              <div className="w-8 h-8 bg-gradient-gold rounded-full flex items-center justify-center">
-                <FiUser size={16} className="text-dark-900" />
+            <div className="flex items-center gap-3 pl-3 border-l border-gray-200">
+              <div className="w-8 h-8 bg-orange-100 rounded-full flex items-center justify-center">
+                <FiUser size={14} className="text-orange-600" />
               </div>
               <div className="hidden sm:block">
-                <p className="text-sm text-white font-medium leading-tight">{user?.full_name || 'Admin'}</p>
+                <p className="text-sm text-gray-900 font-semibold leading-tight">{user?.full_name || 'Admin'}</p>
                 <p className="text-xs text-gray-500">{user?.email || 'Morocco@gmail.com'}</p>
               </div>
             </div>
-            <button
-              onClick={handleLogout}
-              className="p-2 text-gray-400 hover:text-red-400 hover:bg-red-500/10 rounded-lg transition-all"
-              title="Logout"
-            >
-              <FiLogOut size={20} />
+            <button onClick={handleLogout}
+              className="p-2 text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-all" title="Logout">
+              <FiLogOut size={18} />
             </button>
           </div>
         </header>

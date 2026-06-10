@@ -11,7 +11,7 @@ function Layout() {
   const { settings } = useSettings()
 
   useEffect(() => {
-    const theme = settings.site_theme || 'dark'
+    const theme = settings.site_theme || 'light'
     document.documentElement.setAttribute('data-theme', theme)
 
     const headingFont = settings.font_heading || 'Playfair Display'
@@ -19,7 +19,7 @@ function Layout() {
     document.documentElement.style.setProperty('--font-heading', `'${headingFont}', serif`)
     document.documentElement.style.setProperty('--font-body', `'${bodyFont}', sans-serif`)
 
-    const primaryColor = settings.primary_color || '#C86733'
+    const primaryColor = settings.primary_color || '#F97316'
     document.documentElement.style.setProperty('--color-primary', primaryColor)
     document.documentElement.style.setProperty('--color-primary-light', primaryColor)
 
@@ -34,9 +34,9 @@ function Layout() {
       document.body.className = 'bg-white text-gray-900'
     } else if (theme === 'system') {
       const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches
-      document.body.className = prefersLight ? 'bg-white text-gray-900' : 'bg-dark-950 text-white'
+      document.body.className = prefersLight ? 'bg-white text-gray-900' : 'bg-white text-gray-900'
     } else {
-      document.body.className = 'bg-dark-950 text-white'
+      document.body.className = 'bg-white text-gray-900'
     }
 
     if (settings.site_favicon) {
@@ -51,6 +51,16 @@ function Layout() {
 
     if (settings.site_name) {
       document.title = settings.site_name
+    }
+
+    if (settings.google_site_verification) {
+      let meta = document.querySelector('meta[name="google-site-verification"]')
+      if (!meta) {
+        meta = document.createElement('meta')
+        meta.name = 'google-site-verification'
+        document.head.appendChild(meta)
+      }
+      meta.content = settings.google_site_verification
     }
   }, [settings])
 

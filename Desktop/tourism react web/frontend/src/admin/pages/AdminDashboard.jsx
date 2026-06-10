@@ -30,12 +30,12 @@ function StatCard({ icon: Icon, label, value, trend, trendUp, color }) {
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="bg-dark-800/50 backdrop-blur-xl border border-dark-600 rounded-xl p-5 hover:border-primary-500/30 transition-all"
+      className="bg-white border border-gray-200 rounded-xl p-5 hover:border-orange-300 hover:shadow-md transition-all shadow-sm"
     >
       <div className="flex items-start justify-between">
         <div>
-          <p className="text-gray-400 text-sm mb-1">{label}</p>
-          <h3 className="text-2xl font-bold text-white">{value}</h3>
+          <p className="text-gray-500 text-sm mb-1">{label}</p>
+          <h3 className="text-2xl font-bold text-gray-900">{value}</h3>
           {trend !== undefined && (
             <div className={`flex items-center gap-1 mt-2 text-xs ${trendUp ? 'text-green-400' : 'text-red-400'}`}>
               {trendUp ? <FiArrowUp size={14} /> : <FiArrowDown size={14} />}
@@ -44,7 +44,7 @@ function StatCard({ icon: Icon, label, value, trend, trendUp, color }) {
           )}
         </div>
         <div className={`w-11 h-11 rounded-lg flex items-center justify-center ${color}`}>
-          <Icon size={22} className="text-white" />
+          <Icon size={22} className="text-current" />
         </div>
       </div>
     </motion.div>
@@ -102,10 +102,10 @@ export default function AdminDashboard() {
   }
 
   const statusColors = {
-    pending: 'bg-yellow-500/10 text-yellow-400 border-yellow-500/20',
-    confirmed: 'bg-green-500/10 text-green-400 border-green-500/20',
-    cancelled: 'bg-red-500/10 text-red-400 border-red-500/20',
-    completed: 'bg-blue-500/10 text-blue-400 border-blue-500/20',
+    pending: 'bg-amber-50 text-amber-700 border-amber-200',
+    confirmed: 'bg-green-50 text-green-700 border-green-200',
+    cancelled: 'bg-red-50 text-red-700 border-red-200',
+    completed: 'bg-blue-50 text-blue-700 border-blue-200',
   }
 
   return (
@@ -116,12 +116,12 @@ export default function AdminDashboard() {
         className="flex items-center justify-between"
       >
         <div>
-          <h1 className="text-2xl font-playfair text-white">Dashboard</h1>
-          <p className="text-gray-400 text-sm mt-1">Welcome back! Here&apos;s what&apos;s happening.</p>
+          <h1 className="text-2xl font-playfair text-gray-900 font-bold">Dashboard</h1>
+          <p className="text-gray-500 text-sm mt-1">Welcome back! Here&apos;s what&apos;s happening.</p>
         </div>
         <Link
           to="/admin/packages"
-          className="flex items-center gap-2 bg-primary-500 text-dark-900 px-4 py-2 rounded-lg font-medium hover:bg-primary-400 transition-all"
+          className="flex items-center gap-2 bg-orange-500 text-white px-4 py-2 rounded-lg font-medium hover:bg-orange-600 transition-all"
         >
           <FiPlus size={18} />
           New Package
@@ -135,7 +135,7 @@ export default function AdminDashboard() {
           value={stats.totalBookings}
           trend={12}
           trendUp={true}
-          color="bg-primary-500/20 text-primary-500"
+          color="bg-orange-50 text-orange-600"
         />
         <StatCard
           icon={FiDollarSign}
@@ -143,7 +143,7 @@ export default function AdminDashboard() {
           value={`$${stats.revenue?.toLocaleString() || '0'}`}
           trend={8}
           trendUp={true}
-          color="bg-green-500/20 text-green-400"
+          color="bg-green-50 text-green-600"
         />
         <StatCard
           icon={FiPackage}
@@ -151,7 +151,7 @@ export default function AdminDashboard() {
           value={stats.activePackages}
           trend={0}
           trendUp={false}
-          color="bg-blue-500/20 text-blue-400"
+          color="bg-blue-50 text-blue-600"
         />
         <StatCard
           icon={FiMessageSquare}
@@ -159,7 +159,7 @@ export default function AdminDashboard() {
           value={stats.newMessages}
           trend={3}
           trendUp={true}
-          color="bg-purple-500/20 text-purple-400"
+          color="bg-purple-50 text-purple-600"
         />
       </div>
 
@@ -168,11 +168,11 @@ export default function AdminDashboard() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
-          className="lg:col-span-2 bg-dark-800/50 backdrop-blur-xl border border-dark-600 rounded-xl p-5"
+          className="lg:col-span-2 bg-white border border-gray-200 rounded-xl p-5 shadow-sm"
         >
           <div className="flex items-center justify-between mb-5">
-            <h2 className="text-lg font-semibold text-white">Bookings Overview</h2>
-            <select className="bg-dark-700 border border-dark-500 text-gray-300 text-sm rounded-lg px-3 py-1.5 focus:outline-none focus:border-primary-500">
+            <h2 className="text-lg font-semibold text-gray-900">Bookings Overview</h2>
+            <select className="bg-white border border-gray-200 text-gray-700 text-sm rounded-lg px-3 py-1.5 focus:outline-none focus:border-orange-500">
               <option>This Year</option>
               <option>Last Year</option>
             </select>
@@ -182,26 +182,27 @@ export default function AdminDashboard() {
               <AreaChart data={chartData}>
                 <defs>
                   <linearGradient id="bookingsGradient" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#D4A843" stopOpacity={0.3} />
-                    <stop offset="95%" stopColor="#D4A843" stopOpacity={0} />
+                    <stop offset="5%" stopColor="#f97316" stopOpacity={0.25} />
+                    <stop offset="95%" stopColor="#f97316" stopOpacity={0} />
                   </linearGradient>
                   <linearGradient id="revenueGradient" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#22c55e" stopOpacity={0.3} />
+                    <stop offset="5%" stopColor="#22c55e" stopOpacity={0.25} />
                     <stop offset="95%" stopColor="#22c55e" stopOpacity={0} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="#303030" />
-                <XAxis dataKey="name" stroke="#808080" fontSize={12} />
-                <YAxis stroke="#808080" fontSize={12} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
+                <XAxis dataKey="name" stroke="#6b7280" fontSize={12} />
+                <YAxis stroke="#6b7280" fontSize={12} />
                 <Tooltip
                   contentStyle={{
-                    background: '#1A1A1A',
-                    border: '1px solid #303030',
+                    background: '#fff',
+                    border: '1px solid #e5e7eb',
                     borderRadius: '8px',
-                    color: '#fff',
+                    color: '#1F2937',
+                    boxShadow: '0 2px 8px rgba(0,0,0,0.08)',
                   }}
                 />
-                <Area type="monotone" dataKey="bookings" stroke="#D4A843" fill="url(#bookingsGradient)" strokeWidth={2} />
+                <Area type="monotone" dataKey="bookings" stroke="#f97316" fill="url(#bookingsGradient)" strokeWidth={2} />
                 <Area type="monotone" dataKey="revenue" stroke="#22c55e" fill="url(#revenueGradient)" strokeWidth={2} />
               </AreaChart>
             </ResponsiveContainer>
@@ -212,15 +213,15 @@ export default function AdminDashboard() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
-          className="bg-dark-800/50 backdrop-blur-xl border border-dark-600 rounded-xl p-5"
+          className="bg-white border border-gray-200 rounded-xl p-5 shadow-sm"
         >
-          <h2 className="text-lg font-semibold text-white mb-4">Quick Actions</h2>
+          <h2 className="text-lg font-semibold text-gray-900 mb-4">Quick Actions</h2>
           <div className="space-y-3">
             {[
-              { icon: FiPlus, label: 'Add Package', to: '/admin/packages', color: 'bg-primary-500/10 text-primary-500 border-primary-500/20 hover:bg-primary-500/20' },
-              { icon: FiEye, label: 'View Bookings', to: '/admin/bookings', color: 'bg-blue-500/10 text-blue-400 border-blue-500/20 hover:bg-blue-500/20' },
-              { icon: FiEdit3, label: 'New Blog Post', to: '/admin/blog', color: 'bg-green-500/10 text-green-400 border-green-500/20 hover:bg-green-500/20' },
-              { icon: FiMessageSquare, label: 'Check Messages', to: '/admin/messages', color: 'bg-purple-500/10 text-purple-400 border-purple-500/20 hover:bg-purple-500/20' },
+              { icon: FiPlus, label: 'Add Package', to: '/admin/packages', color: 'bg-orange-50 text-orange-600 border border-orange-200 hover:bg-orange-100' },
+              { icon: FiEye, label: 'View Bookings', to: '/admin/bookings', color: 'bg-blue-50 text-blue-600 border border-blue-200 hover:bg-blue-100' },
+              { icon: FiEdit3, label: 'New Blog Post', to: '/admin/blog', color: 'bg-green-50 text-green-600 border border-green-200 hover:bg-green-100' },
+              { icon: FiMessageSquare, label: 'Check Messages', to: '/admin/messages', color: 'bg-purple-50 text-purple-600 border border-purple-200 hover:bg-purple-100' },
             ].map((action) => (
               <Link
                 key={action.label}
@@ -239,23 +240,23 @@ export default function AdminDashboard() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.4 }}
-        className="bg-dark-800/50 backdrop-blur-xl border border-dark-600 rounded-xl p-5"
+        className="bg-white border border-gray-200 rounded-xl p-5 shadow-sm"
       >
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-lg font-semibold text-white">Recent Bookings</h2>
-          <Link to="/admin/bookings" className="text-primary-500 text-sm hover:underline">
+          <h2 className="text-lg font-semibold text-gray-900">Recent Bookings</h2>
+          <Link to="/admin/bookings" className="text-orange-500 text-sm font-medium hover:text-orange-600">
             View All
           </Link>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="border-b border-dark-600">
-                <th className="text-left py-3 px-3 text-gray-400 font-medium">Customer</th>
-                <th className="text-left py-3 px-3 text-gray-400 font-medium">Package</th>
-                <th className="text-left py-3 px-3 text-gray-400 font-medium">Date</th>
-                <th className="text-left py-3 px-3 text-gray-400 font-medium">Amount</th>
-                <th className="text-left py-3 px-3 text-gray-400 font-medium">Status</th>
+              <tr className="border-b border-gray-200">
+                <th className="text-left py-3 px-3 text-gray-500 font-medium">Customer</th>
+                <th className="text-left py-3 px-3 text-gray-500 font-medium">Package</th>
+                <th className="text-left py-3 px-3 text-gray-500 font-medium">Date</th>
+                <th className="text-left py-3 px-3 text-gray-500 font-medium">Amount</th>
+                <th className="text-left py-3 px-3 text-gray-500 font-medium">Status</th>
               </tr>
             </thead>
             <tbody>
@@ -265,14 +266,14 @@ export default function AdminDashboard() {
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: i * 0.05 }}
-                  className="border-b border-dark-700/50 hover:bg-dark-700/30 transition-colors"
+                  className="border-b border-gray-100 hover:bg-gray-50 transition-colors"
                 >
-                  <td className="py-3 px-3 text-white">{booking.name}</td>
-                  <td className="py-3 px-3 text-gray-300">{booking.package}</td>
-                  <td className="py-3 px-3 text-gray-300">
+                  <td className="py-3 px-3 text-gray-900 font-medium">{booking.name}</td>
+                  <td className="py-3 px-3 text-gray-600">{booking.package}</td>
+                  <td className="py-3 px-3 text-gray-600">
                     {format(parseISO(booking.date), 'MMM dd, yyyy')}
                   </td>
-                  <td className="py-3 px-3 text-gray-300">${booking.total?.toLocaleString()}</td>
+                  <td className="py-3 px-3 text-gray-600">${booking.total?.toLocaleString()}</td>
                   <td className="py-3 px-3">
                     <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border ${statusColors[booking.status] || statusColors.pending}`}>
                       {booking.status}
